@@ -114,6 +114,9 @@ main{
   gap:6px;
   margin-bottom:10px;
 }
+.actions.single{
+  grid-template-columns:minmax(0,1fr);
+}
 .btn,.term{
   border:1px solid var(--gold);
   background:#172746;
@@ -400,7 +403,7 @@ td.yield{color:var(--green);font-weight:800}
 <!-- التاريخية -->
 <section class="page" id="history">
 
-  <div class="actions">
+  <div class="actions single">
     <button class="btn" onclick="fetchData()">⟳ تحديث البيانات</button>
   </div>
 

@@ -407,7 +407,10 @@ td.yield{color:var(--green);font-weight:800}
     <button class="btn" onclick="fetchData()">⟳ تحديث البيانات</button>
   </div>
 
-  <div class="heading">البيانات التاريخية</div>
+  <div class="heading">
+    <span>البيانات التاريخية</span>
+    <span class="note" id="updated-history">—</span>
+  </div>
   <p class="note">اختر أجلًا لعرض سجلاته المتاحة من المصدر.</p>
 
   <div class="terms" id="terms-history"></div>
@@ -507,6 +510,13 @@ const TERMS = [
 let data = [];
 let selected = "182";
 let histSelected = "182";
+
+function setUpdatedLabel(text){
+  const mainEl = document.getElementById("updated");
+  const histEl = document.getElementById("updated-history");
+  if(mainEl) mainEl.textContent = text;
+  if(histEl) histEl.textContent = text;
+}
 
 function go(id){
   document.querySelectorAll(".page").forEach(page=>{
@@ -696,7 +706,7 @@ function loadCachedData(){
 
     data=parsed.rows;
     if(parsed.timeLabel){
-      document.getElementById("updated").textContent="محفوظ: "+parsed.timeLabel;
+      setUpdatedLabel("محفوظ: "+parsed.timeLabel);
     }
 
     renderMain();
@@ -768,7 +778,7 @@ async function fetchData(){
       '<span class="status-dot">●</span><span>متصل بالمصدر</span>';
     status.style.color="#21d88a";
 
-    document.getElementById("updated").textContent="تحديث "+timeLabel;
+    setUpdatedLabel("تحديث "+timeLabel);
 
     renderMain();
     renderHistory();

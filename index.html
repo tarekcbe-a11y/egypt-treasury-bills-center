@@ -21,32 +21,51 @@ function normalizeInput(value) {
 </script>
 
 <style>
+* {
+    box-sizing: border-box;
+}
+
 html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
     overscroll-behavior: none;
 }
+
 body {
     background:linear-gradient(145deg,#080d18,#111c30);
     color:#f5f1e5;
     font-family:sans-serif;
-    margin:0;
-    padding:8px;
-    padding-top:max(8px, env(safe-area-inset-top));
-    padding-bottom:max(8px, env(safe-area-inset-bottom));
+    padding:6px 8px;
+    padding-top:max(6px, env(safe-area-inset-top));
+    padding-bottom:max(6px, env(safe-area-inset-bottom));
     user-select:none;
-    touch-action:pan-y;
+    touch-action:none;
 }
+
 .container {
-    max-width:420px;margin:auto;
+    width:100%;
+    max-width:420px;
+    height:100%;
+    margin:auto;
     background:linear-gradient(160deg,#1b2940,#101827);
-    padding:11px 12px;border-radius:14px;
+    padding:8px 11px;
+    border-radius:14px;
     border:1px solid #b99745;
     box-shadow:0 5px 20px rgba(0,0,0,.35),
                inset 0 1px 0 rgba(255,220,130,.08);
-    box-sizing:border-box;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    overflow:hidden;
 }
+
 .top-row {
     display:flex;justify-content:space-between;
-    align-items:center;margin-bottom:6px;
+    align-items:center;margin-bottom:2px;
 }
 .lang-btn {
     background:linear-gradient(180deg,#e6c76b,#a9822e);
@@ -54,19 +73,19 @@ body {
     padding:4px 8px;border-radius:6px;
     font-weight:bold;cursor:pointer;font-size:11px;
 }
-img{width:40px;height:40px;object-fit:contain;display:block}
+img{width:38px;height:38px;object-fit:contain;display:block}
 .sub-title {
     text-align:center;color:#e8e2d2;
-    font-size:12px;margin-bottom:2px;
+    font-size:12px;margin-bottom:1px;line-height:1.25;
 }
 .title {
     text-align:center;color:#e8c96b;
-    margin-bottom:7px;font-weight:bold;font-size:16px;
+    margin-bottom:4px;font-weight:bold;font-size:16px;line-height:1.25;
 }
 
-.market-btns{display:flex;gap:8px;margin-bottom:7px}
+.market-btns{display:flex;gap:8px;margin-bottom:4px}
 .market-btn {
-    flex:1;padding:6px;border-radius:6px;
+    flex:1;padding:5px 6px;border-radius:6px;
     border:1px solid #a9873d;
     background:linear-gradient(180deg,#18263c,#0b1423);
     color:#e8d18a;font-size:12px;cursor:pointer;
@@ -77,18 +96,18 @@ img{width:40px;height:40px;object-fit:contain;display:block}
     border-color:#f4dda0;
 }
 
-.field{margin-bottom:5px}
+.field{margin-bottom:3px}
 .field label {
     display:block;font-size:10px;
-    color:#d6cba9;margin-bottom:2px;
+    color:#d6cba9;margin-bottom:1px;line-height:1.2;
 }
 input,select {
-    width:100%;padding:7px 8px;margin:2px 0;
+    width:100%;padding:6px 8px;margin:1px 0;
     border-radius:6px;
     background:linear-gradient(180deg,#0a1322,#111d30);
     color:#fff;border:1px solid #927638;
-    text-align:right;box-sizing:border-box;
-    cursor:pointer;font-size:16px;
+    text-align:right;
+    cursor:pointer;font-size:16px;line-height:1.25;
 }
 input:focus,select:focus {
     outline:none;border-color:#e5c66c;
@@ -96,39 +115,54 @@ input:focus,select:focus {
 }
 
 .calc-btn {
-    width:100%;padding:9px;margin:5px 0;
+    width:100%;padding:8px;margin:4px 0;
     background:linear-gradient(180deg,#f0d47e,#b58b35);
     color:#111827;border:1px solid #f5dfa0;
     border-radius:6px;font-weight:bold;
-    cursor:pointer;font-size:14px;
+    cursor:pointer;font-size:14px;line-height:1.25;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
 }
 
 .results {
     display:grid;grid-template-columns:1fr 1fr;
-    gap:6px;margin-top:6px;
+    gap:5px;margin-top:3px;
 }
 .card {
     background:linear-gradient(145deg,#0b1423,#17243a);
-    padding:7px 8px;border-radius:6px;
+    padding:6px 8px;border-radius:6px;
     border:1px solid #94783c;text-align:center;
     box-shadow:inset 0 1px 0 rgba(255,220,130,.05);
 }
 .card span {
     display:block;font-size:12px;
-    margin-bottom:3px;color:#d6cba9;
+    margin-bottom:2px;color:#d6cba9;line-height:1.2;
 }
 .card h4 {
     margin:0;color:#e8c96b;
-    font-size:16px;word-break:break-all;
+    font-size:16px;line-height:1.25;word-break:break-all;
+}
+
+/* تمييز مميز للربح الصافي */
+.net-card {
+    background:linear-gradient(145deg,#122923,#0d3b2e);
+    border-color:#34d399;
+    box-shadow:inset 0 1px 0 rgba(110,231,183,.18),
+               0 0 8px rgba(16,185,129,.16);
+}
+.net-card span {
+    color:#a7f3d0;
+    font-weight:bold;
+}
+.net-card h4 {
+    color:#6ee7b7;
+    font-weight:bold;
 }
 
 .total-box {
     border:1px solid #b99745;
     background:linear-gradient(145deg,#101a2b,#17243a);
-    padding:7px 8px;border-radius:6px;
-    text-align:center;margin-top:6px;
-    box-sizing:border-box;
+    padding:6px 8px;border-radius:6px;
+    text-align:center;margin-top:4px;
     box-shadow:inset 0 1px 0 rgba(255,220,130,.06);
 }
 .total-title {
@@ -136,25 +170,38 @@ input:focus,select:focus {
     line-height:1.2;color:#f5f1e5;margin:0;
 }
 .total-amount {
-    display:block;margin:3px 0;
+    display:block;margin:2px 0;
     color:#f0d47e;font-size:20px;
     line-height:1.2;font-weight:bold;
     word-break:break-word;
 }
 .total-divider {
     height:1px;background:#927638;
-    margin:4px 0;border:0;
+    margin:3px 0;border:0;
 }
+
+/* تمييز مميز لنسبة العائد السنوي */
 .annual-yield {
-    display:block;font-size:12px;
-    line-height:1.2;margin:0;color:#e8c96b;
+    display:inline-block;
+    font-size:12px;
+    line-height:1.25;
+    margin:2px 0 0;
+    padding:2px 8px;
+    border-radius:999px;
+    background:rgba(250, 204, 21, 0.14);
+    border:1px solid rgba(253, 224, 71, 0.45);
+    color:#fde047;
+    font-weight:bold;
 }
-.annual-yield b{font-size:15px}
+.annual-yield b {
+    font-size:15px;
+    color:#fef08a;
+}
 
 /* الأزرار الأربعة */
 .bottom-buttons {
-    display:flex;gap:5px;margin-top:6px;
-    width:100%;box-sizing:border-box;
+    display:flex;gap:5px;margin-top:4px;
+    width:100%;
 }
 .bottom-action-btn {
     flex:1 1 0;width:25%;min-width:0;
@@ -165,7 +212,7 @@ input:focus,select:focus {
     text-decoration:none;display:flex;
     flex-direction:column;align-items:center;
     justify-content:center;gap:3px;
-    box-sizing:border-box;white-space:nowrap;
+    white-space:nowrap;
     overflow:hidden;
 }
 .bottom-action-btn svg {
@@ -193,8 +240,8 @@ input:focus,select:focus {
 .page-links {
     display:flex;justify-content:center;
     align-items:center;flex-wrap:wrap;
-    gap:12px;margin-top:6px;
-    font-size:11px;line-height:1.4;
+    gap:12px;margin-top:4px;
+    font-size:11px;line-height:1.25;
 }
 .page-link {
     display:inline-flex;align-items:center;
@@ -208,8 +255,8 @@ input:focus,select:focus {
     display:inline-block;
 }
 .footer {
-    text-align:center;margin-top:6px;
-    font-size:11px;color:#e8c96b;
+    text-align:center;margin-top:2px;
+    font-size:11px;line-height:1.25;color:#e8c96b;
 }
 </style>
 </head>
@@ -260,7 +307,7 @@ input:focus,select:focus {
         <span id="lblTax">الضريبة (20%)</span>
         <h4 id="resTax">0</h4>
     </div>
-    <div class="card">
+    <div class="card net-card">
         <span id="lblNet">الربح الصافي</span>
         <h4 id="resNet">0</h4>
     </div>

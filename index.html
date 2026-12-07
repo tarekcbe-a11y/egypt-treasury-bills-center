@@ -4,9 +4,9 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ffd700">
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<meta name="description" content="حاسبة ومؤشرات أذون الخزانة المصرية">
-<title>حاسبة ومؤشرات أذون الخزانة - جروب عملاء البنوك المصرية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="description" content="مؤشرات وحاسبة الأذون - جروب عملاء البنوك المصرية">
+<title>مؤشرات وحاسبة الأذون - جروب عملاء البنوك المصرية</title>
 
 <script>
 function normalizeInput(value) {
@@ -21,17 +21,24 @@ function normalizeInput(value) {
 </script>
 
 <style>
+html, body {
+    overscroll-behavior: none;
+}
 body {
     background:linear-gradient(145deg,#080d18,#111c30);
     color:#f5f1e5;
     font-family:sans-serif;
-    margin:0;padding:8px;
-    user-select:none;touch-action:pan-y;
+    margin:0;
+    padding:6px;
+    padding-top:max(6px, env(safe-area-inset-top));
+    padding-bottom:max(6px, env(safe-area-inset-bottom));
+    user-select:none;
+    touch-action:pan-y;
 }
 .container {
     max-width:420px;margin:auto;
     background:linear-gradient(160deg,#1b2940,#101827);
-    padding:12px;border-radius:14px;
+    padding:8px 10px;border-radius:12px;
     border:1px solid #b99745;
     box-shadow:0 5px 20px rgba(0,0,0,.35),
                inset 0 1px 0 rgba(255,220,130,.08);
@@ -39,30 +46,30 @@ body {
 }
 .top-row {
     display:flex;justify-content:space-between;
-    align-items:center;margin-bottom:8px;
+    align-items:center;margin-bottom:4px;
 }
 .lang-btn {
     background:linear-gradient(180deg,#e6c76b,#a9822e);
     color:#111827;border:1px solid #f2d98c;
-    padding:4px 8px;border-radius:6px;
-    font-weight:bold;cursor:pointer;font-size:11px;
+    padding:3px 7px;border-radius:6px;
+    font-weight:bold;cursor:pointer;font-size:10px;
 }
-img{width:40px}
+img{width:32px;height:32px;object-fit:contain;display:block}
 .sub-title {
     text-align:center;color:#e8e2d2;
-    font-size:12px;margin-bottom:2px;
+    font-size:11px;margin-bottom:1px;line-height:1.2;
 }
 .title {
     text-align:center;color:#e8c96b;
-    margin-bottom:8px;font-weight:bold;font-size:16px;
+    margin-bottom:5px;font-weight:bold;font-size:14px;line-height:1.25;
 }
 
-.market-btns{display:flex;gap:8px;margin-bottom:8px}
+.market-btns{display:flex;gap:6px;margin-bottom:5px}
 .market-btn {
-    flex:1;padding:6px;border-radius:6px;
+    flex:1;padding:4px 6px;border-radius:6px;
     border:1px solid #a9873d;
     background:linear-gradient(180deg,#18263c,#0b1423);
-    color:#e8d18a;font-size:12px;cursor:pointer;
+    color:#e8d18a;font-size:11px;cursor:pointer;
 }
 .market-btn.active {
     background:linear-gradient(180deg,#e8cb75,#b18a37);
@@ -70,18 +77,18 @@ img{width:40px}
     border-color:#f4dda0;
 }
 
-.field{margin-bottom:6px}
+.field{margin-bottom:4px}
 .field label {
     display:block;font-size:10px;
-    color:#d6cba9;margin-bottom:2px;
+    color:#d6cba9;margin-bottom:1px;line-height:1.15;
 }
 input,select {
-    width:100%;padding:8px;margin:3px 0;
+    width:100%;padding:5px 7px;margin:1px 0;
     border-radius:6px;
     background:linear-gradient(180deg,#0a1322,#111d30);
     color:#fff;border:1px solid #927638;
     text-align:right;box-sizing:border-box;
-    cursor:pointer;font-size:16px;
+    cursor:pointer;font-size:14px;line-height:1.2;
 }
 input:focus,select:focus {
     outline:none;border-color:#e5c66c;
@@ -89,100 +96,81 @@ input:focus,select:focus {
 }
 
 .calc-btn {
-    width:100%;padding:10px;margin:6px 0;
+    width:100%;padding:7px;margin:4px 0;
     background:linear-gradient(180deg,#f0d47e,#b58b35);
     color:#111827;border:1px solid #f5dfa0;
     border-radius:6px;font-weight:bold;
-    cursor:pointer;font-size:14px;
+    cursor:pointer;font-size:13px;line-height:1.2;
     box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
 }
 
 .results {
     display:grid;grid-template-columns:1fr 1fr;
-    gap:6px;margin-top:8px;
+    gap:4px;margin-top:4px;
 }
 .card {
     background:linear-gradient(145deg,#0b1423,#17243a);
-    padding:8px;border-radius:6px;
+    padding:5px 6px;border-radius:6px;
     border:1px solid #94783c;text-align:center;
     box-shadow:inset 0 1px 0 rgba(255,220,130,.05);
 }
 .card span {
-    display:block;font-size:12px;
-    margin-bottom:4px;color:#d6cba9;
+    display:block;font-size:10px;
+    margin-bottom:2px;color:#d6cba9;line-height:1.15;
 }
 .card h4 {
     margin:0;color:#e8c96b;
-    font-size:16px;word-break:break-all;
-}
-
-.pv-card {
-    background:linear-gradient(145deg,#0b1423,#17243a);
-    height:42px;box-sizing:border-box;
-    padding:0 8px;border-radius:6px;
-    border:1px solid #94783c;
-    margin-top:6px;display:flex;
-    flex-direction:row;align-items:center;
-    justify-content:center;gap:5px;
-}
-.pv-card span {
-    font-size:12px;margin:0;
-    color:#d6cba9;font-weight:normal;
-}
-.pv-card h4 {
-    margin:0;color:#e8c96b;
-    font-family:sans-serif;font-size:16px;
-    font-weight:normal;white-space:nowrap;
+    font-size:13px;line-height:1.2;word-break:break-all;
 }
 
 .total-box {
     border:1px solid #b99745;
     background:linear-gradient(145deg,#101a2b,#17243a);
-    padding:8px;border-radius:6px;
-    text-align:center;margin-top:8px;
+    padding:5px 6px;border-radius:6px;
+    text-align:center;margin-top:4px;
     box-sizing:border-box;
     box-shadow:inset 0 1px 0 rgba(255,220,130,.06);
 }
 .total-title {
-    display:block;font-size:12px;
-    line-height:1.2;color:#f5f1e5;margin:0;
+    display:block;font-size:11px;
+    line-height:1.15;color:#f5f1e5;margin:0;
 }
 .total-amount {
-    display:block;margin:3px 0;
-    color:#f0d47e;font-size:20px;
+    display:block;margin:2px 0;
+    color:#f0d47e;font-size:16px;
     line-height:1.2;font-weight:bold;
     word-break:break-word;
 }
 .total-divider {
     height:1px;background:#927638;
-    margin:5px 0;border:0;
+    margin:3px 0;border:0;
 }
 .annual-yield {
-    display:block;font-size:12px;
-    line-height:1.2;margin:0;color:#e8c96b;
+    display:block;font-size:11px;
+    line-height:1.15;margin:0;color:#e8c96b;
 }
-.annual-yield b{font-size:15px}
+.annual-yield b{font-size:13px}
 
 /* الأزرار الأربعة */
 .bottom-buttons {
-    display:flex;gap:5px;margin-top:7px;
+    display:flex;gap:4px;margin-top:5px;
     width:100%;box-sizing:border-box;
 }
 .bottom-action-btn {
     flex:1 1 0;width:25%;min-width:0;
-    height:34px;padding:2px 1px;
+    height:30px;padding:2px 1px;
     border:1px solid transparent;border-radius:6px;
     font-weight:600;cursor:pointer;
     font-size:8px;line-height:1;text-align:center;
     text-decoration:none;display:flex;
     flex-direction:column;align-items:center;
-    justify-content:center;gap:3px;
+    justify-content:center;gap:2px;
     box-sizing:border-box;white-space:nowrap;
     overflow:hidden;
 }
 .bottom-action-btn svg {
-    width:14px;height:14px;
-    flex:0 0 14px;display:block;
+    width:12px;height:12px;
+    flex:0 0 12px;display:block;
 }
 .bottom-action-btn .button-label {
     display:block;white-space:nowrap;
@@ -205,23 +193,23 @@ input:focus,select:focus {
 .page-links {
     display:flex;justify-content:center;
     align-items:center;flex-wrap:wrap;
-    gap:12px;margin-top:7px;
-    font-size:11px;line-height:1.4;
+    gap:10px;margin-top:5px;
+    font-size:10px;line-height:1.2;
 }
 .page-link {
     display:inline-flex;align-items:center;
-    gap:5px;color:#e8e2d2;
+    gap:4px;color:#e8e2d2;
     text-decoration:none;white-space:nowrap;
 }
 .page-link:hover{color:#e8c96b}
 .green-dot {
-    width:7px;height:7px;flex:0 0 7px;
+    width:6px;height:6px;flex:0 0 6px;
     border-radius:50%;background:#22c55e;
     display:inline-block;
 }
 .footer {
-    text-align:center;margin-top:7px;
-    font-size:11px;color:#e8c96b;
+    text-align:center;margin-top:4px;
+    font-size:10px;line-height:1.2;color:#e8c96b;
 }
 </style>
 </head>
@@ -234,7 +222,7 @@ input:focus,select:focus {
     <img src="logo.png" alt="Logo">
 </div>
 
-<div class="sub-title" id="subTitle">حاسبة ومؤشرات أذون الخزانة</div>
+<div class="sub-title" id="subTitle">مؤشرات وحاسبة الأذون</div>
 <div class="title" id="groupTitle">جروب عملاء البنوك المصرية</div>
 
 <div class="market-btns">
@@ -257,38 +245,33 @@ input:focus,select:focus {
     <select id="days"></select>
 </div>
 
-<div class="pv-card">
-    <span id="lblPV">القيمة الحالية للجنيه</span>
-    <h4 id="resPV">0.0000 جنيه</h4>
-</div>
-
 <button class="calc-btn" id="calcBtn" onclick="calc()">احسب الآن</button>
 
 <div class="results">
     <div class="card">
         <span id="lblPrice">سعر الشراء</span>
-        <h4 id="resPrice">0</h4>
+        <h4 id="resPrice">0.00000</h4>
     </div>
     <div class="card">
         <span id="lblReturn">مبلغ راجع يوم الإصدار</span>
-        <h4 id="resReturn">0</h4>
+        <h4 id="resReturn">0.00000</h4>
     </div>
     <div class="card">
         <span id="lblTax">الضريبة (20%)</span>
-        <h4 id="resTax">0</h4>
+        <h4 id="resTax">0.00000</h4>
     </div>
     <div class="card">
         <span id="lblNet">الربح الصافي</span>
-        <h4 id="resNet">0</h4>
+        <h4 id="resNet">0.00000</h4>
     </div>
 </div>
 
 <div class="total-box">
     <span id="lblTotal" class="total-title">المبلغ المسترد نهاية المدة</span>
-    <h4 id="resTotal" class="total-amount">0</h4>
+    <h4 id="resTotal" class="total-amount">0.00000</h4>
     <hr class="total-divider">
-    <span id="lblAnnualYield" class="annual-yield">
-        نسبة العائد السنوي: <b id="resAnnualYield">0</b>%
+    <span class="annual-yield">
+        <span id="lblAnnualYieldPrefix">نسبة العائد السنوي:</span> <b id="resAnnualYield">0.00000</b>%
     </span>
 </div>
 
@@ -341,9 +324,11 @@ input:focus,select:focus {
 </div>
 
 <script>
+const DECIMALS = 5;
 let isAr = true;
 let currentType = 'primary';
 let isRestoring = false;
+let currentPVFactor = 0;
 
 const $ = id => document.getElementById(id);
 
@@ -363,8 +348,9 @@ function safeRead(key, fallback) {
     }
 }
 
-function formatNumber(value, decimals = 2) {
-    return value.toLocaleString('en-US', {
+function formatNumber(value, decimals = DECIMALS) {
+    const num = Number(value) || 0;
+    return num.toLocaleString('en-US', {
         minimumFractionDigits: decimals,
         maximumFractionDigits: decimals
     });
@@ -384,18 +370,16 @@ function getEffectivePVFactor() {
     if (rawFactor <= 0) return 0;
 
     if (currentType === 'secondary') {
-        return Number(rawFactor.toFixed(5));
+        return Number(rawFactor.toFixed(DECIMALS));
     }
 
     return rawFactor;
 }
 
+/* القيمة الحالية للجنيه تبقى في الذاكرة دون عرض كارت إضافي يطوّل الواجهة */
 function updatePresentValue() {
-    const factor = getEffectivePVFactor();
-
-    $('resPV').innerText = factor > 0
-        ? formatNumber(factor, 4) + (isAr ? ' جنيه' : ' EGP')
-        : (isAr ? '0.0000 جنيه' : '0.0000 EGP');
+    currentPVFactor = getEffectivePVFactor();
+    return currentPVFactor;
 }
 
 /* حفظ حالة الحاسبة */
@@ -407,7 +391,7 @@ function savePageState() {
         rate: $('rate').value,
         days: $('days').value,
         market: currentType,
-        pv: $('resPV').innerText,
+        pvFactor: currentPVFactor,
         price: $('resPrice').innerText,
         discount: $('resReturn').innerText,
         tax: $('resTax').innerText,
@@ -436,6 +420,7 @@ function saveSuccessfulCalculation(result) {
         rate: result.rate,
         days: result.days,
         market: result.market,
+        pvFactor: result.pvFactor,
         price: result.price,
         discount: result.discount,
         tax: result.tax,
@@ -486,15 +471,14 @@ function restorePageState() {
         $('days').value = String(state.days);
     }
 
-    $('resPV').innerText = state.pv ||
-        (isAr ? '0.0000 جنيه' : '0.0000 EGP');
+    currentPVFactor = Number(state.pvFactor) || getEffectivePVFactor();
 
-    $('resPrice').innerText = state.price || '0';
-    $('resReturn').innerText = state.discount || '0';
-    $('resTax').innerText = state.tax || '0';
-    $('resNet').innerText = state.net || '0';
-    $('resTotal').innerText = state.maturity || '0';
-    $('resAnnualYield').innerText = state.annual || '0';
+    $('resPrice').innerText = state.price || formatNumber(0, DECIMALS);
+    $('resReturn').innerText = state.discount || formatNumber(0, DECIMALS);
+    $('resTax').innerText = state.tax || formatNumber(0, DECIMALS);
+    $('resNet').innerText = state.net || formatNumber(0, DECIMALS);
+    $('resTotal').innerText = state.maturity || formatNumber(0, DECIMALS);
+    $('resAnnualYield').innerText = state.annual || formatNumber(0, DECIMALS);
 
     window.calculationCompleted = state.calculated === true;
 
@@ -505,7 +489,7 @@ function restorePageState() {
 
 window.calculationCompleted = false;
 
-/* تحديث النصوص حسب اللغة دون تغيير البيانات */
+/* تحديث النصوص حسب اللغة دون تغيير البيانات أو إزالة عناصر النتيجة */
 function applyLanguage() {
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
     document.documentElement.lang = isAr ? 'ar' : 'en';
@@ -513,8 +497,8 @@ function applyLanguage() {
     $('langBtn').innerText = isAr ? 'English' : 'العربية';
 
     $('subTitle').innerText = isAr
-        ? 'حاسبة ومؤشرات أذون الخزانة'
-        : 'T-Bills Calculator & Indicators';
+        ? 'مؤشرات وحاسبة الأذون'
+        : 'T-Bills Indicators & Calculator';
 
     $('groupTitle').innerText = isAr
         ? 'جروب عملاء البنوك المصرية'
@@ -526,9 +510,6 @@ function applyLanguage() {
     $('lblNominal').innerText = isAr ? 'القيمة الاسمية' : 'Nominal Value';
     $('lblRate').innerText = isAr ? 'سعر العائد (%)' : 'Yield Rate (%)';
     $('lblDays').innerText = isAr ? 'مدة الأذن' : 'Tenor (Days)';
-    $('lblPV').innerText = isAr
-        ? 'القيمة الحالية للجنيه'
-        : 'Present Value of One Pound';
 
     $('calcBtn').innerText = isAr ? 'احسب الآن' : 'Calculate Now';
     $('newBtnText').innerText = isAr ? 'إدخال جديد' : 'New Entry';
@@ -547,13 +528,9 @@ function applyLanguage() {
         ? 'المبلغ المسترد نهاية المدة'
         : 'Amount at Maturity';
 
-    const annualValue = $('resAnnualYield').innerText;
-
-    $('lblAnnualYield').innerHTML = isAr
-        ? 'نسبة العائد السنوي: <b id="resAnnualYield"></b>%'
-        : 'Net Annual Yield: <b id="resAnnualYield"></b>%';
-
-    $('resAnnualYield').innerText = annualValue;
+    $('lblAnnualYieldPrefix').innerText = isAr
+        ? 'نسبة العائد السنوي:'
+        : 'Net Annual Yield:';
 
     $('nominal').placeholder = isAr ? 'القيمة' : 'Nominal Value';
     $('rate').placeholder = isAr
@@ -624,7 +601,7 @@ function setMarket(type) {
     }
 }
 
-/* الحساب الأصلي */
+/* الحساب الأصلي بدقة 5 أرقام عشرية */
 function calc() {
     const P = normalizeInput($('nominal').value);
     const R = normalizeInput($('rate').value) / 100;
@@ -637,7 +614,7 @@ function calc() {
         return;
     }
 
-    const pvFactor = getEffectivePVFactor();
+    const pvFactor = updatePresentValue();
     const price = P * pvFactor;
     const profit = P - price;
     const tax = profit * 0.20;
@@ -645,15 +622,12 @@ function calc() {
     const finalAmount = price + netProfit;
     const annualYield = (netProfit / price) * (365 / D) * 100;
 
-    $('resPV').innerText =
-        formatNumber(pvFactor, 4) + (isAr ? ' جنيه' : ' EGP');
-
-    $('resPrice').innerText = formatNumber(price);
-    $('resReturn').innerText = formatNumber(profit);
-    $('resTax').innerText = formatNumber(tax);
-    $('resNet').innerText = formatNumber(netProfit);
-    $('resTotal').innerText = formatNumber(finalAmount);
-    $('resAnnualYield').innerText = annualYield.toFixed(3);
+    $('resPrice').innerText = formatNumber(price, DECIMALS);
+    $('resReturn').innerText = formatNumber(profit, DECIMALS);
+    $('resTax').innerText = formatNumber(tax, DECIMALS);
+    $('resNet').innerText = formatNumber(netProfit, DECIMALS);
+    $('resTotal').innerText = formatNumber(finalAmount, DECIMALS);
+    $('resAnnualYield').innerText = formatNumber(annualYield, DECIMALS);
 
     window.calculationCompleted = true;
 
@@ -662,6 +636,7 @@ function calc() {
         rate: R * 100,
         days: D,
         market: currentType,
+        pvFactor: pvFactor,
         price: price,
         discount: profit,
         tax: tax,
@@ -678,13 +653,14 @@ function calc() {
 function newEntry() {
     $('nominal').value = '';
     $('rate').value = '';
+    currentPVFactor = 0;
 
-    $('resPrice').innerText = '0';
-    $('resReturn').innerText = '0';
-    $('resTax').innerText = '0';
-    $('resNet').innerText = '0';
-    $('resTotal').innerText = '0';
-    $('resAnnualYield').innerText = '0';
+    $('resPrice').innerText = formatNumber(0, DECIMALS);
+    $('resReturn').innerText = formatNumber(0, DECIMALS);
+    $('resTax').innerText = formatNumber(0, DECIMALS);
+    $('resNet').innerText = formatNumber(0, DECIMALS);
+    $('resTotal').innerText = formatNumber(0, DECIMALS);
+    $('resAnnualYield').innerText = formatNumber(0, DECIMALS);
 
     window.calculationCompleted = false;
 

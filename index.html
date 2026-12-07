@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ffd700">
+<meta name="theme-color" content="#d4af37">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="description" content="مؤشرات وحاسبة أذون الخزانة المصرية - جروب عملاء البنوك المصرية">
@@ -36,215 +36,333 @@ html, body {
 }
 
 body {
-    background:linear-gradient(145deg,#080d18,#111c30);
-    color:#f5f1e5;
-    font-family:sans-serif;
-    padding:6px 8px;
-    padding-top:max(6px, env(safe-area-inset-top));
-    padding-bottom:max(6px, env(safe-area-inset-bottom));
-    user-select:none;
-    touch-action:none;
+    background: #070707;
+    color: #f3efe6;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 6px 8px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    user-select: none;
+    touch-action: none;
 }
 
 .container {
-    width:100%;
-    max-width:420px;
-    height:100%;
-    margin:auto;
-    background:linear-gradient(160deg,#1b2940,#101827);
-    padding:8px 11px;
-    border-radius:14px;
-    border:1px solid #b99745;
-    box-shadow:0 5px 20px rgba(0,0,0,.35),
-               inset 0 1px 0 rgba(255,220,130,.08);
-    display:flex;
-    flex-direction:column;
-    justify-content:space-between;
-    overflow:hidden;
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    margin: auto;
+    background: #0c0c0c;
+    padding: 9px 12px;
+    border-radius: 16px;
+    border: 1px solid #8c6f2e;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
 }
 
 .top-row {
-    display:flex;justify-content:space-between;
-    align-items:center;margin-bottom:2px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
 }
+
 .lang-btn {
-    background:linear-gradient(180deg,#e6c76b,#a9822e);
-    color:#111827;border:1px solid #f2d98c;
-    padding:4px 8px;border-radius:6px;
-    font-weight:bold;cursor:pointer;font-size:11px;
+    background: #141414;
+    color: #d4af37;
+    border: 1px solid #6e5723;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 11px;
 }
-img{width:38px;height:38px;object-fit:contain;display:block}
+
+img {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
+}
+
 .sub-title {
-    text-align:center;color:#e8e2d2;
-    font-size:12px;margin-bottom:1px;line-height:1.25;
-    white-space:nowrap;
+    text-align: center;
+    color: #d4af37;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 1px;
+    line-height: 1.25;
+    white-space: nowrap;
 }
+
 .title {
-    text-align:center;color:#e8c96b;
-    margin-bottom:4px;font-weight:bold;font-size:16px;line-height:1.25;
+    text-align: center;
+    color: #a89f91;
+    margin-bottom: 4px;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 1.2;
 }
 
-.market-btns{display:flex;gap:8px;margin-bottom:4px}
+.market-btns {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
 .market-btn {
-    flex:1;padding:5px 6px;border-radius:6px;
-    border:1px solid #a9873d;
-    background:linear-gradient(180deg,#18263c,#0b1423);
-    color:#e8d18a;font-size:12px;cursor:pointer;
-}
-.market-btn.active {
-    background:linear-gradient(180deg,#e8cb75,#b18a37);
-    color:#101827;font-weight:bold;
-    border-color:#f4dda0;
+    flex: 1;
+    padding: 6px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+    background: #141414;
+    color: #8f8a82;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
 }
 
-.field{margin-bottom:3px}
+.market-btn.active {
+    background: #19160e;
+    color: #e5c453;
+    font-weight: bold;
+    border-color: #9e7e34;
+}
+
+.field {
+    margin-bottom: 3px;
+}
+
 .field label {
-    display:block;font-size:10px;
-    color:#d6cba9;margin-bottom:1px;line-height:1.2;
+    display: block;
+    font-size: 10px;
+    color: #9c9589;
+    margin-bottom: 2px;
+    line-height: 1.2;
 }
-input,select {
-    width:100%;padding:6px 8px;margin:1px 0;
-    border-radius:6px;
-    background:linear-gradient(180deg,#0a1322,#111d30);
-    color:#fff;border:1px solid #927638;
-    text-align:right;
-    cursor:pointer;font-size:16px;line-height:1.25;
+
+input, select {
+    width: 100%;
+    padding: 6px 10px;
+    margin: 0;
+    border-radius: 8px;
+    background: #151515;
+    color: #f5f5f5;
+    border: 1px solid #363636;
+    text-align: right;
+    cursor: pointer;
+    font-size: 15px;
+    line-height: 1.25;
 }
-input:focus,select:focus {
-    outline:none;border-color:#e5c66c;
-    box-shadow:0 0 5px rgba(229,198,108,.22);
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #9e7e34;
 }
 
 .calc-btn {
-    width:100%;padding:8px;margin:4px 0;
-    background:linear-gradient(180deg,#f0d47e,#b58b35);
-    color:#111827;border:1px solid #f5dfa0;
-    border-radius:6px;font-weight:bold;
-    cursor:pointer;font-size:14px;line-height:1.25;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.25);
+    width: 100%;
+    padding: 8px;
+    margin: 4px 0;
+    background: linear-gradient(180deg, #dfb84c 0%, #a88226 100%);
+    color: #111111;
+    border: 1px solid #ebd07a;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1.25;
 }
 
 .results {
-    display:grid;grid-template-columns:1fr 1fr;
-    gap:5px;margin-top:3px;
-}
-.card {
-    background:linear-gradient(145deg,#0b1423,#17243a);
-    padding:6px 8px;border-radius:6px;
-    border:1px solid #94783c;text-align:center;
-    box-shadow:inset 0 1px 0 rgba(255,220,130,.05);
-}
-.card span {
-    display:block;font-size:12px;
-    margin-bottom:2px;color:#d6cba9;line-height:1.2;
-}
-.card h4 {
-    margin:0;color:#e8c96b;
-    font-size:16px;line-height:1.25;word-break:break-all;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5px;
+    margin-top: 2px;
 }
 
-/* لون الكتابة فقط للربح الصافي بدون تغيير المربع */
+.card {
+    background: #141414;
+    padding: 6px 8px;
+    border-radius: 9px;
+    border: 1px solid #303030;
+    text-align: center;
+}
+
+.card span {
+    display: block;
+    font-size: 10.5px;
+    margin-bottom: 2px;
+    color: #9c9589;
+    line-height: 1.2;
+}
+
+.card h4 {
+    margin: 0;
+    color: #f3efe6;
+    font-size: 15px;
+    line-height: 1.25;
+    word-break: break-all;
+}
+
+/* لون الكتابة فقط للربح الصافي مع بقاء المربع موحداً */
 .net-card span {
-    color:#6ee7b7;
+    color: #6ee7b7;
 }
 .net-card h4 {
-    color:#6ee7b7;
+    color: #4ade80;
 }
 
 .total-box {
-    border:1px solid #b99745;
-    background:linear-gradient(145deg,#101a2b,#17243a);
-    padding:6px 8px;border-radius:6px;
-    text-align:center;margin-top:4px;
-    box-shadow:inset 0 1px 0 rgba(255,220,130,.06);
-}
-.total-title {
-    display:block;font-size:12px;
-    line-height:1.2;color:#f5f1e5;margin:0;
-}
-.total-amount {
-    display:block;margin:2px 0;
-    color:#f0d47e;font-size:20px;
-    line-height:1.2;font-weight:bold;
-    word-break:break-word;
-}
-.total-divider {
-    height:1px;background:#927638;
-    margin:3px 0;border:0;
+    border: 1px solid #7d6328;
+    background: #121212;
+    padding: 6px 8px;
+    border-radius: 10px;
+    text-align: center;
+    margin-top: 4px;
 }
 
-/* لون الكتابة فقط لنسبة العائد السنوي بدون تغيير الصندوق */
+.total-title {
+    display: block;
+    font-size: 11px;
+    line-height: 1.2;
+    color: #a8a298;
+    margin: 0;
+}
+
+.total-amount {
+    display: block;
+    margin: 2px 0;
+    color: #ffffff;
+    font-size: 19px;
+    line-height: 1.2;
+    font-weight: bold;
+    word-break: break-word;
+}
+
+.total-divider {
+    height: 1px;
+    background: #2b261b;
+    margin: 3px 0;
+    border: 0;
+}
+
+/* لون الكتابة فقط لنسبة العائد السنوي */
 .annual-yield {
-    display:block;
-    font-size:12px;
-    line-height:1.2;
-    margin:0;
-    color:#fde047;
+    display: block;
+    font-size: 11.5px;
+    line-height: 1.2;
+    margin: 0;
+    color: #e5c453;
 }
 .annual-yield b {
-    font-size:15px;
-    color:#fef08a;
+    font-size: 14px;
+    color: #fde047;
 }
 
 /* الأزرار الأربعة */
 .bottom-buttons {
-    display:flex;gap:5px;margin-top:4px;
-    width:100%;
+    display: flex;
+    gap: 5px;
+    margin-top: 4px;
+    width: 100%;
 }
+
 .bottom-action-btn {
-    flex:1 1 0;width:25%;min-width:0;
-    height:34px;padding:2px 1px;
-    border:1px solid transparent;border-radius:6px;
-    font-weight:600;cursor:pointer;
-    font-size:8px;line-height:1;text-align:center;
-    text-decoration:none;display:flex;
-    flex-direction:column;align-items:center;
-    justify-content:center;gap:3px;
-    white-space:nowrap;
-    overflow:hidden;
+    flex: 1 1 0;
+    width: 25%;
+    min-width: 0;
+    height: 34px;
+    padding: 2px 1px;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 8px;
+    line-height: 1;
+    text-align: center;
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    white-space: nowrap;
+    overflow: hidden;
 }
+
 .bottom-action-btn svg {
-    width:14px;height:14px;
-    flex:0 0 14px;display:block;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    display: block;
 }
+
 .bottom-action-btn .button-label {
-    display:block;white-space:nowrap;
-    font-size:8px;line-height:1;
-    letter-spacing:-0.25px;
+    display: block;
+    white-space: nowrap;
+    font-size: 8px;
+    line-height: 1;
+    letter-spacing: -0.25px;
 }
+
 .new-btn {
-    background:linear-gradient(180deg,#dc4545,#8f1e28);
-    color:#fff;border-color:#b92e37;
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.15);
+    background: #7f1d1d;
+    color: #ffffff;
+    border-color: #991b1b;
 }
-.saved-btn,.assistant-btn,.indicators-btn {
-    background:linear-gradient(180deg,#1d2b42,#091321);
-    color:#e8c96b;border:1px solid #b99745;
-    box-shadow:inset 0 1px 0 rgba(255,220,130,.10),
-               0 0 5px rgba(213,177,61,.10);
+
+.saved-btn, .assistant-btn, .indicators-btn {
+    background: #141414;
+    color: #d4af37;
+    border: 1px solid #6e5723;
 }
-.bottom-action-btn:active{filter:brightness(1.12)}
+
+.bottom-action-btn:active {
+    filter: brightness(1.15);
+}
 
 .page-links {
-    display:flex;justify-content:center;
-    align-items:center;flex-wrap:wrap;
-    gap:12px;margin-top:4px;
-    font-size:11px;line-height:1.25;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 3px;
+    font-size: 10.5px;
+    line-height: 1.2;
 }
+
 .page-link {
-    display:inline-flex;align-items:center;
-    gap:5px;color:#e8e2d2;
-    text-decoration:none;white-space:nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #8f8a82;
+    text-decoration: none;
+    white-space: nowrap;
 }
-.page-link:hover{color:#e8c96b}
+
+.page-link:hover {
+    color: #d4af37;
+}
+
 .green-dot {
-    width:7px;height:7px;flex:0 0 7px;
-    border-radius:50%;background:#22c55e;
-    display:inline-block;
+    width: 6px;
+    height: 6px;
+    flex: 0 0 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    display: inline-block;
 }
+
 .footer {
-    text-align:center;margin-top:2px;
-    font-size:11px;line-height:1.25;color:#e8c96b;
+    text-align: center;
+    margin-top: 1px;
+    font-size: 10.5px;
+    line-height: 1.2;
+    color: #8f8a82;
 }
 </style>
 </head>
@@ -355,7 +473,7 @@ input:focus,select:focus {
 </a>
 </div>
 
-<div class="footer">Developed by Tarek Metwally</div>
+<div class="footer" id="footerCredit">أ/ طارق متولي</div>
 </div>
 
 <script>
@@ -575,6 +693,10 @@ function applyLanguage() {
     $('guideLinkText').innerText = isAr
         ? 'دليل أذون الخزانة'
         : 'Treasury Bills Guide';
+
+    $('footerCredit').innerText = isAr
+        ? 'أ/ طارق متولي'
+        : 'By Tarek Metwally';
 
     setMarket(currentType);
 }

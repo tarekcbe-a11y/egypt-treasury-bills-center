@@ -25,10 +25,13 @@ body {
     background: #070707;
     color: #f3efe6;
     font-family: system-ui, -apple-system, sans-serif;
-    padding: 6px 8px;
-    padding-top: max(6px, env(safe-area-inset-top));
-    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding:
+        max(6px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(6px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
     user-select: none;
+    touch-action: manipulation;
 }
 
 button {
@@ -51,7 +54,6 @@ button {
     overflow: hidden;
 }
 
-/* الشريط العلوي */
 .top-row {
     display: flex;
     justify-content: space-between;
@@ -148,7 +150,7 @@ main {
     color: #d4af37;
     border-radius: 8px;
     font-weight: bold;
-    padding: 6px 6px;
+    padding: 6px;
     font-size: 11.5px;
     line-height: 1.25;
 }
@@ -209,7 +211,6 @@ main {
     font-weight: bold;
 }
 
-/* الجدول يملأ المساحة المتاحة بالكامل بدون أي فراغ أسفله */
 .table-card {
     flex: 1;
     min-height: 0;
@@ -360,7 +361,6 @@ td.yield {
     line-height: 1.75;
 }
 
-/* شريط التنقل السفلي */
 .nav {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -407,159 +407,106 @@ td.yield {
 
 <body>
 <div class="app">
-
-<div class="top-row">
-    <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
-    <div class="status" id="status">
-        <span class="status-dot">●</span>
-        <span id="statusText">جاري الاتصال</span>
-    </div>
-    <img class="logo" src="logo.png" alt="شعار جروب عملاء البنوك المصرية" onerror="this.style.display='none'">
-</div>
-
-<div class="sub-title" id="subTitle">جروب عملاء البنوك المصرية</div>
-<div class="brand" id="pageTitle">مؤشرات أذون الخزانة المصرية</div>
-
-<main>
-
-<!-- الرئيسية -->
-<section class="page active" id="home">
-
-  <div class="actions">
-    <button class="btn" id="refreshBtn1" onclick="fetchData()">⟳ تحديث البيانات</button>
-    <button class="btn gold" id="backBtn1" onclick="location.href='index.html'">العودة للحاسبة</button>
-  </div>
-
-  <div class="heading">
-    <span id="homeHeading">أحدث نتائج العطاءات</span>
-    <span class="note" id="updated">—</span>
-  </div>
-
-  <div class="terms" id="terms-main"></div>
-
-  <div class="table-card">
-    <div class="table-title">
-      <span id="main-title">سجل النتائج</span>
-      <span class="count" id="main-count">0 نتيجة</span>
+    <div class="top-row">
+        <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+        <div class="status" id="status">
+            <span class="status-dot">●</span>
+            <span id="statusText">جاري الاتصال</span>
+        </div>
+        <img class="logo" src="logo.png" alt="شعار جروب عملاء البنوك المصرية" onerror="this.style.display='none'">
     </div>
 
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th id="thSession1">تاريخ الجلسة</th>
-            <th id="thIssue1">تاريخ الإصدار</th>
-            <th id="thMaturity1">تاريخ الاستحقاق</th>
-            <th id="thYield1">متوسط العائد %</th>
-          </tr>
-        </thead>
-        <tbody id="main-body">
-          <tr>
-            <td colspan="4" class="message" id="loadingMsg1">جاري تحميل البيانات...</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+    <div class="sub-title" id="subTitle"></div>
+    <div class="brand" id="pageTitle"></div>
 
-</section>
+    <main>
+        <section class="page active" id="home">
+            <div class="actions">
+                <button class="btn refresh-btn" onclick="fetchData()"></button>
+                <button class="btn gold back-btn" onclick="location.href='index.html'"></button>
+            </div>
+            <div class="heading">
+                <span id="homeHeading"></span>
+                <span class="note" id="updated">—</span>
+            </div>
+            <div class="terms" id="terms-main"></div>
+            <div class="table-card">
+                <div class="table-title">
+                    <span id="main-title"></span>
+                    <span class="count" id="main-count"></span>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="th-session"></th>
+                                <th class="th-issue"></th>
+                                <th class="th-maturity"></th>
+                                <th class="th-yield"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="main-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
 
-<!-- التاريخية -->
-<section class="page" id="history">
+        <section class="page" id="history">
+            <div class="actions">
+                <button class="btn refresh-btn" onclick="fetchData()"></button>
+                <button class="btn gold back-btn" onclick="location.href='index.html'"></button>
+            </div>
+            <div class="heading">
+                <span id="historyHeading"></span>
+                <span class="note" id="updated-history">—</span>
+            </div>
+            <div class="terms" id="terms-history"></div>
+            <div class="table-card">
+                <div class="table-title">
+                    <span id="history-title"></span>
+                    <span class="count" id="history-count"></span>
+                </div>
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th class="th-session"></th>
+                                <th class="th-issue"></th>
+                                <th class="th-maturity"></th>
+                                <th class="th-yield"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
 
-  <div class="actions">
-    <button class="btn" id="refreshBtn2" onclick="fetchData()">⟳ تحديث البيانات</button>
-    <button class="btn gold" id="backBtn2" onclick="location.href='index.html'">العودة للحاسبة</button>
-  </div>
+        <section class="page" id="guide">
+            <div class="actions">
+                <button class="btn refresh-btn" onclick="fetchData()"></button>
+                <button class="btn gold back-btn" onclick="location.href='index.html'"></button>
+            </div>
+            <div class="heading">
+                <span id="guideHeading"></span>
+            </div>
+            <div class="guide-scroll" id="guideCards"></div>
+        </section>
+    </main>
 
-  <div class="heading">
-    <span id="historyHeading">البيانات التاريخية</span>
-    <span class="note" id="updated-history">—</span>
-  </div>
+    <nav class="nav">
+        <button class="active" data-nav="home" onclick="go('home')">
+            <span>⌂</span><div id="navHome"></div>
+        </button>
+        <button data-nav="history" onclick="go('history')">
+            <span>▤</span><div id="navHistory"></div>
+        </button>
+        <button data-nav="guide" onclick="go('guide')">
+            <span>ⓘ</span><div id="navGuide"></div>
+        </button>
+    </nav>
 
-  <div class="terms" id="terms-history"></div>
-
-  <div class="table-card">
-    <div class="table-title">
-      <span id="history-title">السجل التاريخي</span>
-      <span class="count" id="history-count">0 نتيجة</span>
-    </div>
-
-    <div class="table-scroll">
-      <table>
-        <thead>
-          <tr>
-            <th id="thSession2">تاريخ الجلسة</th>
-            <th id="thIssue2">تاريخ الإصدار</th>
-            <th id="thMaturity2">تاريخ الاستحقاق</th>
-            <th id="thYield2">متوسط العائد %</th>
-          </tr>
-        </thead>
-        <tbody id="history-body">
-          <tr>
-            <td colspan="4" class="message" id="loadingMsg2">جاري تحميل البيانات...</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-
-</section>
-
-<!-- الدليل -->
-<section class="page" id="guide">
-
-  <div class="actions">
-    <button class="btn" id="refreshBtn3" onclick="fetchData()">⟳ تحديث البيانات</button>
-    <button class="btn gold" id="backBtn3" onclick="location.href='index.html'">العودة للحاسبة</button>
-  </div>
-
-  <div class="heading">
-    <span id="guideHeading">دليل قراءة المؤشرات</span>
-  </div>
-
-  <div class="guide-scroll">
-    <div class="info-card">
-      <h3 id="gTitle1">تاريخ الجلسة</h3>
-      <p id="gText1">التاريخ الذي أُجري فيه العطاء وأُعلنت نتائجه.</p>
-    </div>
-
-    <div class="info-card">
-      <h3 id="gTitle2">تاريخ الإصدار</h3>
-      <p id="gText2">التاريخ الذي يبدأ منه إصدار أذون الخزانة وفق بيانات العطاء.</p>
-    </div>
-
-    <div class="info-card">
-      <h3 id="gTitle3">تاريخ الاستحقاق</h3>
-      <p id="gText3">التاريخ المحدد لانتهاء أجل الإذن وسداد قيمته الاسمية وفق شروط الإصدار.</p>
-    </div>
-
-    <div class="info-card">
-      <h3 id="gTitle4">متوسط العائد</h3>
-      <p id="gText4">متوسط العائد المنشور لنتيجة العطاء، كما يرد في جدول المصدر.</p>
-    </div>
-  </div>
-
-</section>
-
-</main>
-
-<nav class="nav">
-  <button class="active" data-nav="home" onclick="go('home')">
-    <span>⌂</span><div id="navHome">الرئيسية</div>
-  </button>
-
-  <button data-nav="history" onclick="go('history')">
-    <span>▤</span><div id="navHistory">التاريخية</div>
-  </button>
-
-  <button data-nav="guide" onclick="go('guide')">
-    <span>ⓘ</span><div id="navGuide">الدليل</div>
-  </button>
-</nav>
-
-<footer class="footer" id="footerCredit">أ/ طارق متولي</footer>
-
+    <footer class="footer" id="footerCredit"></footer>
 </div>
 
 <script>
@@ -569,14 +516,46 @@ const csvUrl =
 const CACHE_KEY = "tbills_index_cache_v1";
 const LANGUAGE_KEY = "treasuryLanguage";
 const FETCH_TIMEOUT_MS = 10000;
+const MAIN_TERMS = ["91", "182", "273", "364", "357", "other"];
 
 const TERMS = [
-  {key:"91", ar:"91 يوم", en:"91 Days"},
-  {key:"182", ar:"182 يوم", en:"182 Days"},
-  {key:"273", ar:"273 يوم", en:"273 Days"},
-  {key:"364", ar:"364 يوم", en:"364 Days"},
-  {key:"357", ar:"357 يوم", en:"357 Days"},
-  {key:"other", ar:"مدد أخرى", en:"Other Tenors"}
+    { key: "91", ar: "91 يوم", en: "91 Days" },
+    { key: "182", ar: "182 يوم", en: "182 Days" },
+    { key: "273", ar: "273 يوم", en: "273 Days" },
+    { key: "364", ar: "364 يوم", en: "364 Days" },
+    { key: "357", ar: "357 يوم", en: "357 Days" },
+    { key: "other", ar: "مدد أخرى", en: "Other Tenors" }
+];
+
+const GUIDE_ITEMS = [
+    {
+        title: ["تاريخ الجلسة", "Session Date"],
+        text: [
+            "التاريخ الذي أُجري فيه العطاء وأُعلنت نتائجه.",
+            "The date on which the auction session took place and its results were announced."
+        ]
+    },
+    {
+        title: ["تاريخ الإصدار", "Issue Date"],
+        text: [
+            "التاريخ الذي يبدأ منه إصدار أذون الخزانة وفق بيانات العطاء.",
+            "The date on which the Treasury bills are issued according to the auction data."
+        ]
+    },
+    {
+        title: ["تاريخ الاستحقاق", "Maturity Date"],
+        text: [
+            "التاريخ المحدد لانتهاء أجل الإذن وسداد قيمته الاسمية وفق شروط الإصدار.",
+            "The specified date on which the bill matures and its face value is repaid under the issue terms."
+        ]
+    },
+    {
+        title: ["متوسط العائد", "Average Yield"],
+        text: [
+            "متوسط العائد المنشور لنتيجة العطاء، كما يرد في جدول المصدر.",
+            "The published average yield for the auction result, as reported in the source sheet."
+        ]
+    }
 ];
 
 let isAr = true;
@@ -587,434 +566,331 @@ let connectionState = "connecting";
 let lastTimeLabel = "";
 let isCachedLabel = false;
 
-function termLabel(termObj) {
-  return isAr ? termObj.ar : termObj.en;
+const $ = id => document.getElementById(id);
+const termLabel = obj => (isAr ? obj.ar : obj.en);
+const isOther = val => !MAIN_TERMS.slice(0, 5).includes(val);
+
+function esc(value) {
+    return String(value ?? "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[c]);
 }
 
 function updateStatusUI() {
-  const status = document.getElementById("status");
-  const statusText = document.getElementById("statusText");
-  if (!status || !statusText) return;
+    const status = $("status");
+    const statusText = $("statusText");
+    if (!status || !statusText) return;
 
-  if (connectionState === "connected") {
-    statusText.textContent = isAr ? "متصل بالمصدر" : "Connected";
-    status.style.color = "#4ade80";
-  } else if (connectionState === "error") {
-    statusText.textContent = isAr ? "تعذّر الاتصال" : "Connection Error";
-    status.style.color = "#f87171";
-  } else {
-    statusText.textContent = isAr ? "جاري التحديث" : "Updating";
-    status.style.color = "#e5c453";
-  }
+    const map = {
+        connected: [isAr ? "متصل بالمصدر" : "Connected", "#4ade80"],
+        error: [isAr ? "تعذّر الاتصال" : "Connection Error", "#f87171"],
+        connecting: [isAr ? "جاري التحديث" : "Updating", "#e5c453"]
+    };
+    const [text, color] = map[connectionState] || map.connecting;
+    statusText.textContent = text;
+    status.style.color = color;
 }
 
 function refreshUpdatedLabels() {
-  let text = "—";
-  if (lastTimeLabel) {
-    if (isCachedLabel) {
-      text = isAr ? ("محفوظ: " + lastTimeLabel) : ("Cached: " + lastTimeLabel);
-    } else {
-      text = isAr ? ("تحديث " + lastTimeLabel) : ("Updated " + lastTimeLabel);
+    let text = "—";
+    if (lastTimeLabel) {
+        text = isCachedLabel
+            ? (isAr ? `محفوظ: ${lastTimeLabel}` : `Cached: ${lastTimeLabel}`)
+            : (isAr ? `تحديث ${lastTimeLabel}` : `Updated ${lastTimeLabel}`);
     }
-  }
-  const mainEl = document.getElementById("updated");
-  const histEl = document.getElementById("updated-history");
-  if (mainEl) mainEl.textContent = text;
-  if (histEl) histEl.textContent = text;
+    if ($("updated")) $("updated").textContent = text;
+    if ($("updated-history")) $("updated-history").textContent = text;
 }
 
 function go(id) {
-  document.querySelectorAll(".page").forEach(page => {
-    page.classList.toggle("active", page.id === id);
-  });
-
-  document.querySelectorAll(".nav button").forEach(button => {
-    button.classList.toggle("active", button.dataset.nav === id);
-  });
-
-  if (id === "home") renderMain();
-  if (id === "history") renderHistory();
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("active", p.id === id));
+    document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.nav === id));
+    if (id === "home") renderTab("main");
+    if (id === "history") renderTab("history");
 }
 
 function parseCSV(text) {
-  const rows = [];
-  let row = [], value = "", quoted = false;
+    const rows = [];
+    let row = [];
+    let value = "";
+    let quoted = false;
+    text = text.replace(/^\uFEFF/, "");
 
-  text = text.replace(/^\uFEFF/, "");
-
-  for (let i = 0; i < text.length; i++) {
-    const c = text[i];
-
-    if (c === '"') {
-      if (quoted && text[i + 1] === '"') {
-        value += '"';
-        i++;
-      } else {
-        quoted = !quoted;
-      }
-    } else if (c === "," && !quoted) {
-      row.push(value.trim());
-      value = "";
-    } else if ((c === "\n" || c === "\r") && !quoted) {
-      if (c === "\r" && text[i + 1] === "\n") i++;
-      row.push(value.trim());
-
-      if (row.some(item => item !== "")) rows.push(row);
-
-      row = [];
-      value = "";
-    } else {
-      value += c;
+    for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (c === '"') {
+            if (quoted && text[i + 1] === '"') {
+                value += '"';
+                i++;
+            } else {
+                quoted = !quoted;
+            }
+        } else if (c === "," && !quoted) {
+            row.push(value.trim());
+            value = "";
+        } else if ((c === "\n" || c === "\r") && !quoted) {
+            if (c === "\r" && text[i + 1] === "\n") i++;
+            row.push(value.trim());
+            if (row.some(item => item !== "")) rows.push(row);
+            row = [];
+            value = "";
+        } else {
+            value += c;
+        }
     }
-  }
 
-  if (value !== "" || row.length) {
-    row.push(value.trim());
-    if (row.some(item => item !== "")) rows.push(row);
-  }
-
-  return rows;
+    if (value !== "" || row.length) {
+        row.push(value.trim());
+        if (row.some(item => item !== "")) rows.push(row);
+    }
+    return rows;
 }
 
 function normalizeTerm(value) {
-  const digits = String(value || "")
-    .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
-    .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
-
-  const match = digits.trim().match(/\d+/);
-  return match ? match[0] : digits.trim();
-}
-
-function isOther(termValue) {
-  return !["91", "182", "273", "364", "357"].includes(termValue);
+    const digits = String(value || "")
+        .replace(/[٠-٩]/g, d => String("٠١٢٣٤٥٦٧٨٩".indexOf(d)))
+        .replace(/[۰-۹]/g, d => String("۰۱۲۳۴۵۶۷۸۹".indexOf(d)));
+    const match = digits.trim().match(/\d+/);
+    return match ? match[0] : digits.trim();
 }
 
 function dateNum(value) {
-  const s = String(value || "").trim();
-  let m = s.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/);
-
-  if (m) {
-    return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
-  }
-
-  m = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
-
-  if (m) {
-    return new Date(+m[3], +m[2] - 1, +m[1]).getTime();
-  }
-
-  return 0;
+    const s = String(value || "").trim();
+    let m = s.match(/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})$/);
+    if (m) return new Date(+m[1], +m[2] - 1, +m[3]).getTime();
+    m = s.match(/^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$/);
+    if (m) return new Date(+m[3], +m[2] - 1, +m[1]).getTime();
+    return 0;
 }
 
 function rowsFor(termValue) {
-  return data
-    .filter(row => termValue === "other"
-      ? isOther(row.term)
-      : row.term === termValue)
-    .slice()
-    .sort((a, b) => dateNum(b.session) - dateNum(a.session));
+    return data
+        .filter(r => (termValue === "other" ? isOther(r.term) : r.term === termValue))
+        .slice()
+        .sort((a, b) => dateNum(b.session) - dateNum(a.session));
 }
 
-function esc(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[c]);
-}
+function drawTerms(containerId, selectedKey, onSelect) {
+    const container = $(containerId);
+    container.innerHTML = TERMS.map(t => `
+        <button class="term ${t.key === selectedKey ? "active" : ""}" data-term="${t.key}">
+            ${termLabel(t)}
+        </button>
+    `).join("");
 
-function drawTerms(containerId, selectedKey, callback) {
-  const container = document.getElementById(containerId);
-
-  container.innerHTML = TERMS.map(term => `
-    <button class="term ${term.key === selectedKey ? "active" : ""}"
-      data-term="${term.key}">
-      ${termLabel(term)}
-    </button>
-  `).join("");
-
-  container.querySelectorAll("button").forEach(button => {
-    button.onclick = () => callback(button.dataset.term);
-  });
+    container.querySelectorAll("button").forEach(btn => {
+        btn.onclick = () => onSelect(btn.dataset.term);
+    });
 }
 
 function tableRows(rows) {
-  if (!rows.length) {
-    if (connectionState === "error" && !data.length) {
-      return `<tr><td colspan="4" class="message error">${
-        isAr
-          ? "تعذر تحميل البيانات. تأكد من نشر جدول Google Sheets للعامة بصيغة CSV."
-          : "Failed to load data. Ensure the Google Sheet is published publicly as CSV."
-      }</td></tr>`;
-    }
-    return `<tr><td colspan="4" class="message">${
-      isAr
-        ? "لا توجد نتائج مسجلة لهذا الأجل في البيانات المحمّلة."
-        : "No recorded results for this tenor in the loaded data."
-    }</td></tr>`;
-  }
-
-  return rows.map(row => {
-    let yieldValue = String(row.yield || "").trim();
-
-    if (yieldValue && !yieldValue.includes("%")) {
-      yieldValue += "%";
+    if (!rows.length) {
+        if (connectionState === "error" && !data.length) {
+            return `<tr><td colspan="4" class="message error">${
+                isAr
+                    ? "تعذر تحميل البيانات. تأكد من نشر جدول Google Sheets للعامة بصيغة CSV."
+                    : "Failed to load data. Ensure the Google Sheet is published publicly as CSV."
+            }</td></tr>`;
+        }
+        return `<tr><td colspan="4" class="message">${
+            isAr
+                ? "لا توجد نتائج مسجلة لهذا الأجل في البيانات المحمّلة."
+                : "No recorded results for this tenor in the loaded data."
+        }</td></tr>`;
     }
 
-    return `<tr>
-      <td class="session">${esc(row.session)}</td>
-      <td>${esc(row.issue)}</td>
-      <td>${esc(row.maturity)}</td>
-      <td class="yield">${esc(yieldValue)}</td>
-    </tr>`;
-  }).join("");
+    return rows.map(r => {
+        const y = String(r.yield || "").trim();
+        const yieldText = y && !y.includes("%") ? `${y}%` : y;
+        return `<tr>
+            <td class="session">${esc(r.session)}</td>
+            <td>${esc(r.issue)}</td>
+            <td>${esc(r.maturity)}</td>
+            <td class="yield">${esc(yieldText)}</td>
+        </tr>`;
+    }).join("");
 }
 
 function formatCount(n) {
-  if (isAr) {
-    return n + " نتيجة";
-  }
-  return n + (n === 1 ? " Result" : " Results");
+    return isAr ? `${n} نتيجة` : `${n} ${n === 1 ? "Result" : "Results"}`;
 }
 
-function renderMain() {
-  drawTerms("terms-main", selected, value => {
-    selected = value;
-    renderMain();
-  });
+function renderTab(mode) {
+    const isMain = mode === "main";
+    const currentKey = isMain ? selected : histSelected;
+    const containerId = isMain ? "terms-main" : "terms-history";
+    const titleId = isMain ? "main-title" : "history-title";
+    const countId = isMain ? "main-count" : "history-count";
+    const bodyId = isMain ? "main-body" : "history-body";
 
-  const rows = rowsFor(selected);
-  const termInfo = TERMS.find(term => term.key === selected);
+    drawTerms(containerId, currentKey, val => {
+        if (isMain) selected = val;
+        else histSelected = val;
+        renderTab(mode);
+    });
 
-  document.getElementById("main-title").textContent = isAr
-    ? ("سجل نتائج أجل " + termLabel(termInfo))
-    : ("Results — " + termLabel(termInfo));
+    const rows = rowsFor(currentKey);
+    const termObj = TERMS.find(t => t.key === currentKey);
+    const label = termLabel(termObj);
 
-  document.getElementById("main-count").textContent = formatCount(rows.length);
+    $(titleId).textContent = isMain
+        ? (isAr ? `سجل نتائج أجل ${label}` : `Results — ${label}`)
+        : (isAr ? `السجل التاريخي — ${label}` : `Historical Log — ${label}`);
 
-  document.getElementById("main-body").innerHTML = tableRows(rows);
+    $(countId).textContent = formatCount(rows.length);
+    $(bodyId).innerHTML = tableRows(rows);
 }
 
-function renderHistory() {
-  drawTerms("terms-history", histSelected, value => {
-    histSelected = value;
-    renderHistory();
-  });
-
-  const rows = rowsFor(histSelected);
-  const termInfo = TERMS.find(term => term.key === histSelected);
-
-  document.getElementById("history-title").textContent = isAr
-    ? ("السجل التاريخي — " + termLabel(termInfo))
-    : ("Historical Log — " + termLabel(termInfo));
-
-  document.getElementById("history-count").textContent = formatCount(rows.length);
-
-  document.getElementById("history-body").innerHTML = tableRows(rows);
+function renderGuide() {
+    const idx = isAr ? 0 : 1;
+    $("guideCards").innerHTML = GUIDE_ITEMS.map(item => `
+        <div class="info-card">
+            <h3>${item.title[idx]}</h3>
+            <p>${item.text[idx]}</p>
+        </div>
+    `).join("");
 }
 
 function applyLanguage() {
-  document.documentElement.lang = isAr ? "ar" : "en";
-  document.documentElement.dir = isAr ? "rtl" : "ltr";
+    document.documentElement.lang = isAr ? "ar" : "en";
+    document.documentElement.dir = isAr ? "rtl" : "ltr";
 
-  document.title = isAr
-    ? "مؤشرات أذون الخزانة المصرية - جروب عملاء البنوك المصرية"
-    : "Egyptian Treasury Bills Indicators - Egyptian Bank Clients Group";
+    document.title = isAr
+        ? "مؤشرات أذون الخزانة المصرية - جروب عملاء البنوك المصرية"
+        : "Egyptian Treasury Bills Indicators - Egyptian Bank Clients Group";
 
-  document.getElementById("langBtn").textContent = isAr ? "English" : "العربية";
-  document.getElementById("subTitle").textContent = isAr
-    ? "جروب عملاء البنوك المصرية"
-    : "Egyptian Bank Clients Group";
-  document.getElementById("pageTitle").textContent = isAr
-    ? "مؤشرات أذون الخزانة المصرية"
-    : "Egyptian Treasury Bills Indicators";
+    $("langBtn").textContent = isAr ? "English" : "العربية";
+    $("subTitle").textContent = isAr ? "جروب عملاء البنوك المصرية" : "Egyptian Bank Clients Group";
+    $("pageTitle").textContent = isAr ? "مؤشرات أذون الخزانة المصرية" : "Egyptian Treasury Bills Indicators";
 
-  const refreshText = isAr ? "⟳ تحديث البيانات" : "⟳ Refresh Data";
-  const backText = isAr ? "العودة للحاسبة" : "Back to Calculator";
+    document.querySelectorAll(".refresh-btn").forEach(b => {
+        b.textContent = isAr ? "⟳ تحديث البيانات" : "⟳ Refresh Data";
+    });
+    document.querySelectorAll(".back-btn").forEach(b => {
+        b.textContent = isAr ? "العودة للحاسبة" : "Back to Calculator";
+    });
 
-  document.getElementById("refreshBtn1").textContent = refreshText;
-  document.getElementById("refreshBtn2").textContent = refreshText;
-  document.getElementById("refreshBtn3").textContent = refreshText;
+    $("homeHeading").textContent = isAr ? "أحدث نتائج العطاءات" : "Latest Auction Results";
+    $("historyHeading").textContent = isAr ? "البيانات التاريخية" : "Historical Data";
+    $("guideHeading").textContent = isAr ? "دليل قراءة المؤشرات" : "Indicators Reading Guide";
 
-  document.getElementById("backBtn1").textContent = backText;
-  document.getElementById("backBtn2").textContent = backText;
-  document.getElementById("backBtn3").textContent = backText;
+    document.querySelectorAll(".th-session").forEach(th => { th.textContent = isAr ? "تاريخ الجلسة" : "Session Date"; });
+    document.querySelectorAll(".th-issue").forEach(th => { th.textContent = isAr ? "تاريخ الإصدار" : "Issue Date"; });
+    document.querySelectorAll(".th-maturity").forEach(th => { th.textContent = isAr ? "تاريخ الاستحقاق" : "Maturity Date"; });
+    document.querySelectorAll(".th-yield").forEach(th => { th.textContent = isAr ? "متوسط العائد %" : "Avg Yield %"; });
 
-  document.getElementById("homeHeading").textContent = isAr
-    ? "أحدث نتائج العطاءات"
-    : "Latest Auction Results";
-  document.getElementById("historyHeading").textContent = isAr
-    ? "البيانات التاريخية"
-    : "Historical Data";
-  document.getElementById("guideHeading").textContent = isAr
-    ? "دليل قراءة المؤشرات"
-    : "Indicators Reading Guide";
+    $("navHome").textContent = isAr ? "الرئيسية" : "Main";
+    $("navHistory").textContent = isAr ? "التاريخية" : "Historical";
+    $("navGuide").textContent = isAr ? "الدليل" : "Guide";
+    $("footerCredit").textContent = isAr ? "أ/ طارق متولي" : "By Tarek Metwally";
 
-  const thSession = isAr ? "تاريخ الجلسة" : "Session Date";
-  const thIssue = isAr ? "تاريخ الإصدار" : "Issue Date";
-  const thMaturity = isAr ? "تاريخ الاستحقاق" : "Maturity Date";
-  const thYield = isAr ? "متوسط العائد %" : "Avg Yield %";
-
-  document.getElementById("thSession1").textContent = thSession;
-  document.getElementById("thIssue1").textContent = thIssue;
-  document.getElementById("thMaturity1").textContent = thMaturity;
-  document.getElementById("thYield1").textContent = thYield;
-
-  document.getElementById("thSession2").textContent = thSession;
-  document.getElementById("thIssue2").textContent = thIssue;
-  document.getElementById("thMaturity2").textContent = thMaturity;
-  document.getElementById("thYield2").textContent = thYield;
-
-  document.getElementById("gTitle1").textContent = isAr ? "تاريخ الجلسة" : "Session Date";
-  document.getElementById("gText1").textContent = isAr
-    ? "التاريخ الذي أُجري فيه العطاء وأُعلنت نتائجه."
-    : "The date on which the auction session took place and its results were announced.";
-
-  document.getElementById("gTitle2").textContent = isAr ? "تاريخ الإصدار" : "Issue Date";
-  document.getElementById("gText2").textContent = isAr
-    ? "التاريخ الذي يبدأ منه إصدار أذون الخزانة وفق بيانات العطاء."
-    : "The date on which the Treasury bills are issued according to the auction data.";
-
-  document.getElementById("gTitle3").textContent = isAr ? "تاريخ الاستحقاق" : "Maturity Date";
-  document.getElementById("gText3").textContent = isAr
-    ? "التاريخ المحدد لانتهاء أجل الإذن وسداد قيمته الاسمية وفق شروط الإصدار."
-    : "The specified date on which the bill matures and its face value is repaid under the issue terms.";
-
-  document.getElementById("gTitle4").textContent = isAr ? "متوسط العائد" : "Average Yield";
-  document.getElementById("gText4").textContent = isAr
-    ? "متوسط العائد المنشور لنتيجة العطاء، كما يرد في جدول المصدر."
-    : "The published average yield for the auction result, as reported in the source sheet.";
-
-  document.getElementById("navHome").textContent = isAr ? "الرئيسية" : "Main";
-  document.getElementById("navHistory").textContent = isAr ? "التاريخية" : "Historical";
-  document.getElementById("navGuide").textContent = isAr ? "الدليل" : "Guide";
-
-  document.getElementById("footerCredit").textContent = isAr
-    ? "أ/ طارق متولي"
-    : "By Tarek Metwally";
-
-  updateStatusUI();
-  refreshUpdatedLabels();
-  renderMain();
-  renderHistory();
+    renderGuide();
+    updateStatusUI();
+    refreshUpdatedLabels();
+    renderTab("main");
+    renderTab("history");
 }
 
 function toggleLang() {
-  isAr = !isAr;
-  localStorage.setItem(LANGUAGE_KEY, isAr ? "ar" : "en");
-  applyLanguage();
+    isAr = !isAr;
+    try {
+        localStorage.setItem(LANGUAGE_KEY, isAr ? "ar" : "en");
+    } catch (_) {}
+    applyLanguage();
 }
 
 function loadCachedData() {
-  try {
-    const raw = localStorage.getItem(CACHE_KEY);
-    if (!raw) return false;
+    try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed.rows) || !parsed.rows.length) return false;
 
-    const parsed = JSON.parse(raw);
-    if (!Array.isArray(parsed.rows) || !parsed.rows.length) return false;
-
-    data = parsed.rows;
-    if (parsed.timeLabel) {
-      lastTimeLabel = parsed.timeLabel;
-      isCachedLabel = true;
-      refreshUpdatedLabels();
+        data = parsed.rows;
+        if (parsed.timeLabel) {
+            lastTimeLabel = parsed.timeLabel;
+            isCachedLabel = true;
+            refreshUpdatedLabels();
+        }
+        renderTab("main");
+        renderTab("history");
+        return true;
+    } catch (_) {
+        return false;
     }
-
-    renderMain();
-    renderHistory();
-    return true;
-  } catch (_) {
-    return false;
-  }
 }
 
 function saveCachedData(rows, timeLabel) {
-  try {
-    localStorage.setItem(CACHE_KEY, JSON.stringify({ rows, timeLabel }));
-  } catch (_) {}
+    try {
+        localStorage.setItem(CACHE_KEY, JSON.stringify({ rows, timeLabel }));
+    } catch (_) {}
 }
 
 async function fetchData() {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS);
 
-  connectionState = "connecting";
-  updateStatusUI();
-
-  try {
-    const response = await fetch(csvUrl, {
-      cache: "no-store",
-      signal: controller.signal
-    });
-
-    if (!response.ok) {
-      throw new Error("HTTP " + response.status);
-    }
-
-    const text = await response.text();
-
-    if (text.trim().startsWith("<")) {
-      throw new Error("Source did not return CSV data");
-    }
-
-    const rows = parseCSV(text);
-
-    if (rows.length < 2) {
-      throw new Error("No data");
-    }
-
-    const newData = rows.slice(1)
-      .filter(row => row.length >= 6)
-      .map(row => ({
-        term: normalizeTerm(row[1]),
-        session: String(row[2] || "").trim(),
-        issue: String(row[3] || "").trim(),
-        maturity: String(row[4] || "").trim(),
-        yield: String(row[5] || "").trim()
-      }))
-      .filter(row => row.term && row.session && row.yield);
-
-    data = newData;
-
-    lastTimeLabel = new Date().toLocaleTimeString("en-US", {
-      hour: "2-digit",
-      minute: "2-digit"
-    });
-    isCachedLabel = false;
-
-    saveCachedData(newData, lastTimeLabel);
-
-    connectionState = "connected";
-    updateStatusUI();
-    refreshUpdatedLabels();
-
-    renderMain();
-    renderHistory();
-
-  } catch (error) {
-    console.error(error);
-
-    connectionState = "error";
+    connectionState = "connecting";
     updateStatusUI();
 
-    if (!data.length) {
-      renderMain();
-      renderHistory();
+    try {
+        const response = await fetch(csvUrl, { cache: "no-store", signal: controller.signal });
+        if (!response.ok) throw new Error("HTTP " + response.status);
+
+        const text = await response.text();
+        if (text.trim().startsWith("<")) throw new Error("Non-CSV response");
+
+        const rows = parseCSV(text);
+        if (rows.length < 2) throw new Error("Empty sheet");
+
+        const newData = rows.slice(1)
+            .filter(r => r.length >= 6)
+            .map(r => ({
+                term: normalizeTerm(r[1]),
+                session: String(r[2] || "").trim(),
+                issue: String(r[3] || "").trim(),
+                maturity: String(r[4] || "").trim(),
+                yield: String(r[5] || "").trim()
+            }))
+            .filter(r => r.term && r.session && r.yield);
+
+        data = newData;
+        lastTimeLabel = new Date().toLocaleTimeString("en-US", { hour: "2-digit", minute: "2-digit" });
+        isCachedLabel = false;
+        saveCachedData(newData, lastTimeLabel);
+
+        connectionState = "connected";
+        updateStatusUI();
+        refreshUpdatedLabels();
+        renderTab("main");
+        renderTab("history");
+    } catch (err) {
+        console.error(err);
+        connectionState = "error";
+        updateStatusUI();
+        if (!data.length) {
+            renderTab("main");
+            renderTab("history");
+        }
+    } finally {
+        clearTimeout(timer);
     }
-  } finally {
-    clearTimeout(timer);
-  }
 }
 
-(function init() {
-  const savedLang = localStorage.getItem(LANGUAGE_KEY);
-  isAr = savedLang !== "en";
-  loadCachedData();
-  applyLanguage();
-  fetchData();
-})();
+window.addEventListener("DOMContentLoaded", () => {
+    try {
+        isAr = localStorage.getItem(LANGUAGE_KEY) !== "en";
+    } catch (_) {
+        isAr = true;
+    }
+    loadCachedData();
+    applyLanguage();
+    fetchData();
+});
 </script>
 
 </body>

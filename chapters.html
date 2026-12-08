@@ -1,95 +1,179 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffd700">
-<title>دليل أذون الخزانة المصرية</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#d4af37">
+<title>دليل أذون الخزانة المصرية - جروب عملاء البنوك المصرية</title>
 
 <style>
-*{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0}
-body{
-    background:#0f172a;color:white;font-family:sans-serif;
-    padding:8px;overflow:hidden
+* {
+    box-sizing: border-box;
 }
-.container{
-    width:100%;max-width:420px;
-    height:calc(100dvh - 16px);
-    margin:0 auto;background:#1e293b;
-    padding:12px;border:2px solid #ffd700;
-    border-radius:14px;
-    display:flex;flex-direction:column;
-    overflow:hidden;min-height:0
+
+html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
 }
-.top-row{
-    flex:0 0 auto;display:flex;
-    justify-content:space-between;
-    align-items:center;margin-bottom:8px
+
+body {
+    background: #070707;
+    color: #f3efe6;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 6px 8px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    user-select: none;
 }
-.logo{width:50px;height:50px;object-fit:contain}
-.lang-btn{
-    background:#ffd700;color:#000;border:0;
-    padding:6px 10px;border-radius:6px;
-    font-size:12px;font-weight:bold;cursor:pointer
+
+.container {
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    margin: 0 auto;
+    background: #0c0c0c;
+    padding: 9px 12px;
+    border: 1px solid #8c6f2e;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    min-height: 0;
 }
-.sub-title{
-    text-align:center;font-size:12px;
-    margin-bottom:3px;flex:0 0 auto
+
+.top-row {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
 }
-.title{
-    flex:0 0 auto;text-align:center;
-    color:#ffd700;font-size:17px;
-    font-weight:bold;line-height:1.5;
-    margin:0 0 10px
+
+.lang-btn {
+    background: #141414;
+    color: #d4af37;
+    border: 1px solid #6e5723;
+    padding: 4px 10px;
+    border-radius: 7px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
 }
-.content{
-    flex:1 1 auto;min-height:0;
-    overflow-y:auto;overflow-x:hidden;
-    -webkit-overflow-scrolling:touch;
-    overscroll-behavior:contain;
-    touch-action:pan-y;
-    padding:1px 2px 8px
+
+.logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
 }
-.section{
-    background:#0f172a;
-    border:1px solid #ffd700;
-    border-radius:8px;padding:10px;
-    margin-bottom:9px
+
+.sub-title {
+    text-align: center;
+    font-size: 11px;
+    color: #a89f91;
+    margin-bottom: 1px;
+    flex: 0 0 auto;
+    line-height: 1.25;
 }
-.section h3{
-    color:#ffd700;font-size:14px;
-    line-height:1.6;margin:0 0 7px
+
+.title {
+    flex: 0 0 auto;
+    text-align: center;
+    color: #d4af37;
+    font-size: 14.5px;
+    font-weight: bold;
+    line-height: 1.4;
+    margin: 0 0 6px;
 }
-.section p{
-    color:#e2e8f0;font-size:12px;
-    line-height:1.85;margin:0 0 8px;
-    overflow-wrap:anywhere
+
+.content {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+    touch-action: pan-y;
+    scrollbar-width: thin;
+    scrollbar-color: #6e5723 #121212;
+    padding-left: 2px;
 }
-.section p:last-child{margin-bottom:0}
-.navigation{
-    flex:0 0 auto;
-    display:grid;grid-template-columns:1fr 1fr;
-    gap:7px;margin-top:8px;padding-top:3px
+
+.section {
+    background: #141414;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 10px 11px;
+    margin-bottom: 8px;
 }
-.nav-btn{
-    display:block;text-align:center;
-    text-decoration:none;padding:10px 6px;
-    border-radius:7px;font-size:12px;
-    font-weight:bold
+
+.section:last-child {
+    margin-bottom: 0;
 }
-.home-btn{
-    background:#ffd700;color:#000;
-    grid-column:1/-1
+
+.section h3 {
+    color: #d4af37;
+    font-size: 12.5px;
+    line-height: 1.45;
+    margin: 0 0 6px;
 }
-.index-btn{
-    background:#334155;color:white;
-    border:1px solid #ffd700
+
+.section p {
+    color: #b8b0a2;
+    font-size: 11.5px;
+    line-height: 1.8;
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
 }
-.footer{
-    flex:0 0 auto;text-align:center;
-    color:#ffd700;font-size:10px;margin-top:7px
+
+.section p:last-child {
+    margin-bottom: 0;
+}
+
+.navigation {
+    flex: 0 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.nav-btn {
+    display: block;
+    text-align: center;
+    text-decoration: none;
+    padding: 8px 6px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.25;
+}
+
+.home-btn {
+    background: linear-gradient(180deg, #dfb84c 0%, #a88226 100%);
+    border: 1px solid #ebd07a;
+    color: #111111;
+}
+
+.index-btn {
+    background: #141414;
+    color: #d4af37;
+    border: 1px solid #6e5723;
+}
+
+.footer {
+    flex: 0 0 auto;
+    text-align: center;
+    color: #8f8a82;
+    font-size: 10.5px;
+    margin-top: 4px;
+    line-height: 1.2;
 }
 </style>
 </head>
@@ -120,24 +204,25 @@ body{
         </a>
     </div>
 
-    <div class="footer">Developed by Tarek Metwally</div>
+    <div class="footer" id="footerCredit">أ/ طارق متولي</div>
 
 </div>
 
 <script>
-let isAr=true;
+const LANGUAGE_KEY = 'treasuryLanguage';
+let isAr = true;
 
-const chapters=[
+const chapters = [
 
 /* =========================
    الباب الأول
 ========================= */
 {
-title:[
+title: [
 "الباب الأول: التعريف بأذون الخزانة المصرية",
 "Chapter One: Introduction to Egyptian Treasury Bills"
 ],
-sections:[
+sections: [
 
 [
 "ما هي أذون الخزانة؟",
@@ -202,11 +287,11 @@ sections:[
    الباب الثاني
 ========================= */
 {
-title:[
+title: [
 "الباب الثاني: كيف تشتري أذون الخزانة؟",
 "Chapter Two: How to Buy Treasury Bills"
 ],
-sections:[
+sections: [
 
 [
 "من أين يمكن شراء أذون الخزانة؟",
@@ -263,11 +348,11 @@ sections:[
    الباب الثالث
 ========================= */
 {
-title:[
+title: [
 "الباب الثالث: كيف تُحسب أرباح أذون الخزانة؟",
 "Chapter Three: How Are Treasury Bills Returns Calculated?"
 ],
-sections:[
+sections: [
 
 [
 "فكرة حساب العائد",
@@ -315,11 +400,11 @@ sections:[
    الباب الرابع
 ========================= */
 {
-title:[
+title: [
 "الباب الرابع: السوق الأولي والسوق الثانوي",
 "Chapter Four: Primary and Secondary Markets"
 ],
-sections:[
+sections: [
 
 [
 "السوق الأولي",
@@ -367,11 +452,11 @@ sections:[
    الباب الخامس
 ========================= */
 {
-title:[
+title: [
 "الباب الخامس: الضرائب على أذون الخزانة",
 "Chapter Five: Taxes on Treasury Bills"
 ],
-sections:[
+sections: [
 
 [
 "ضريبة عائد أذون الخزانة",
@@ -419,11 +504,11 @@ sections:[
    الباب السادس
 ========================= */
 {
-title:[
+title: [
 "الباب السادس: الأسئلة الشائعة",
 "Chapter Six: Frequently Asked Questions"
 ],
-sections:[
+sections: [
 
 [
 "هل أذون الخزانة شهادة ادخار؟",
@@ -474,11 +559,11 @@ sections:[
    الباب السابع
 ========================= */
 {
-title:[
+title: [
 "الباب السابع: مؤشرات أذون الخزانة المصرية",
 "Chapter Seven: Egyptian Treasury Bills Indicators"
 ],
-sections:[
+sections: [
 
 [
 "ما المقصود بمؤشرات أذون الخزانة؟",
@@ -553,11 +638,11 @@ sections:[
    الباب الثامن
 ========================= */
 {
-title:[
+title: [
 "الباب الثامن: حفظ العمليتين والمساعد الذكي",
 "Chapter Eight: Saved Operations and Smart Assistant"
 ],
-sections:[
+sections: [
 
 [
 "ما وظيفة حفظ العمليتين؟",
@@ -583,171 +668,4 @@ sections:[
 "اختر العملية المطلوبة، وستظهر تفاصيلها في منطقة عرض واحدة، وتشمل القيمة الاسمية وسعر العائد والمدة والسوق وسعر الشراء والخصم المسترد والضريبة والربح الصافي والمبلغ المسترد ونسبة العائد السنوي.",
 "How to Retrieve a Saved Operation",
 "Select the Saved (2 Operations) button to open the Saved Operations page. You will find two buttons: Operation One and Operation Two.",
-"Choose the required operation to display its details in one viewing area, including nominal value, yield rate, tenor, market, purchase price, returned discount, tax, net profit, maturity amount and annual yield."
-],
-
-[
-"ما وظيفة المساعد الذكي؟",
-"المساعد الذكي صفحة تعليمية تشرح آخر عملية حسابية ناجحة أجراها المستخدم، وتوضح مراحل الحساب والنتائج التي ظهرت في الحاسبة.",
-"وهو وسيلة لفهم تفاصيل العملية الحسابية، وليس خدمة لتقديم توصيات استثمارية أو تنفيذ عمليات شراء أو بيع.",
-"What Does the Smart Assistant Do?",
-"The Smart Assistant is an educational page that explains the user's latest successful calculation and describes the calculation stages and results displayed by the calculator.",
-"It helps users understand their calculation. It is not an investment advisory service and does not execute purchase or sale transactions."
-],
-
-[
-"كيف يحتفظ المساعد ببيانات العملية؟",
-"عند إتمام عملية حسابية بنجاح، تحتفظ الحاسبة ببيانات آخر عملية لاستخدامها في صفحة المساعد الذكي.",
-"يمكن للمستخدم الانتقال من الحاسبة إلى المساعد والعودة مرة أخرى دون أن يؤدي مجرد التنقل بين الصفحات إلى مسح بيانات العملية المحفوظة للمساعد.",
-"How Does the Assistant Retain Calculation Data?",
-"When a calculation is completed successfully, the calculator stores the latest operation data for use by the Smart Assistant page.",
-"The user can move from the calculator to the assistant and return without navigation alone clearing the calculation data stored for the assistant."
-],
-
-[
-"أين تُحفظ البيانات؟",
-"تُحفظ العمليات وبيانات المساعد الذكي محليًا على جهاز المستخدم من خلال مساحة التخزين المحلية للمتصفح (Local Storage).",
-"لا تُرسل هذه البيانات إلى جداول Google Sheets، ولا تُستخدم خدمة خارجية لتخزين العمليات المحفوظة أو بيانات المساعد الذكي.",
-"Where Is the Data Stored?",
-"Saved operations and Smart Assistant data are stored locally on the user's device through the browser's Local Storage.",
-"This information is not sent to Google Sheets, and no external service is used to store saved operations or Smart Assistant data."
-],
-
-[
-"متى يمكن أن تُفقد البيانات المحفوظة؟",
-"تعتمد إمكانية استرجاع العمليات وبيانات المساعد على بقاء بيانات الموقع محفوظة في المتصفح على الجهاز نفسه.",
-"قد يؤدي مسح بيانات الموقع أو بيانات المتصفح، أو حذف بيانات التطبيق، أو استخدام جهاز آخر إلى فقدان العمليات المحفوظة وبيانات المساعد.",
-"When Can Saved Data Be Lost?",
-"Retrieving operations and Smart Assistant data depends on the website data remaining stored in the browser on the same device.",
-"Clearing website or browser data, deleting application data, or using another device may result in losing saved operations and assistant data."
-]
-
-]
-}
-
-];
-
-/* =========================
-   عرض الأبواب واللغة
-========================= */
-
-let selectedChapter=1;
-
-function escapeHTML(value){
-    return String(value).replace(/[&<>"']/g,function(char){
-        return {
-            "&":"&amp;",
-            "<":"&lt;",
-            ">":"&gt;",
-            '"':"&quot;",
-            "'":"&#39;"
-        }[char];
-    });
-}
-
-function hasArabic(value){
-    return /[\u0600-\u06FF]/.test(value);
-}
-
-function renderChapter(){
-
-    const chapter=chapters[selectedChapter-1];
-
-    document.title=chapter.title[isAr?0:1];
-
-    $("pageTitle").innerText=chapter.title[isAr?0:1];
-
-    let html="";
-
-    chapter.sections.forEach(section=>{
-
-        let englishHeadingIndex=-1;
-
-        for(let i=1;i<section.length;i++){
-
-            if(!hasArabic(section[i])){
-                englishHeadingIndex=i;
-                break;
-            }
-
-        }
-
-        if(englishHeadingIndex<0){
-            englishHeadingIndex=section.length;
-        }
-
-        const heading=section[isAr?0:englishHeadingIndex];
-
-        const paragraphs=isAr
-            ?section.slice(1,englishHeadingIndex)
-            :section.slice(englishHeadingIndex+1);
-
-        html+=`<div class="section"><h3>${escapeHTML(heading||"")}</h3>`;
-
-        paragraphs.forEach(paragraph=>{
-
-            if(paragraph){
-                html+=`<p>${escapeHTML(paragraph)}</p>`;
-            }
-
-        });
-
-        html+="</div>";
-
-    });
-
-    $("content").innerHTML=html;
-
-    // يبدأ كل باب من أعلى المحتوى
-    $("content").scrollTop=0;
-
-    $("subTitle").innerText=isAr
-        ?"جروب عملاء البنوك المصرية"
-        :"Egyptian Bank Clients Group";
-
-    $("homeBtn").innerText=isAr
-        ?"العودة للحاسبة"
-        :"Back to Calculator";
-
-    $("indexBtn").innerText=isAr
-        ?"العودة للفهرس"
-        :"Back to Index";
-
-    $("langBtn").innerText=isAr
-        ?"English"
-        :"العربية";
-}
-
-function toggleLang(){
-
-    isAr=!isAr;
-
-    document.documentElement.lang=isAr?"ar":"en";
-
-    document.documentElement.dir=isAr?"rtl":"ltr";
-
-    renderChapter();
-}
-
-/* =========================
-   تحديد الباب من الرابط
-========================= */
-
-const params=new URLSearchParams(window.location.search);
-
-const requested=parseInt(params.get("chapter"),10);
-
-if(Number.isInteger(requested)&&requested>=1&&requested<=8){
-    selectedChapter=requested;
-}
-
-function $(id){
-    return document.getElementById(id);
-}
-
-window.onload=renderChapter;
-
-</script>
-</body>
-</html>
-
+"Choose the required operation to display its details in one viewing area, including nominal value, yield rate, tenor, market, purchase price, returned discount, tax, net

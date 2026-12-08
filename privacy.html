@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="theme-color" content="#ffd700">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#d4af37">
 
     <title>سياسة الخصوصية - جروب عملاء البنوك المصرية</title>
 
@@ -16,28 +15,33 @@
         html, body {
             width: 100%;
             height: 100%;
+            height: 100dvh;
             margin: 0;
             padding: 0;
             overflow: hidden;
+            overscroll-behavior: none;
         }
 
         body {
-            background: #0f172a;
-            color: white;
-            font-family: sans-serif;
-            padding: 8px;
+            background: #070707;
+            color: #f3efe6;
+            font-family: system-ui, -apple-system, sans-serif;
+            padding: 6px 8px;
+            padding-top: max(6px, env(safe-area-inset-top));
+            padding-bottom: max(6px, env(safe-area-inset-bottom));
             user-select: none;
         }
 
         .container {
             width: 100%;
             max-width: 420px;
-            height: calc(100dvh - 16px);
+            height: 100%;
             margin: auto;
-            background: #1e293b;
-            padding: 12px;
-            border: 2px solid #ffd700;
-            border-radius: 14px;
+            background: #0c0c0c;
+            padding: 9px 12px;
+            border: 1px solid #8c6f2e;
+            border-radius: 16px;
+            box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
             display: flex;
             flex-direction: column;
             overflow: hidden;
@@ -47,50 +51,54 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 8px;
-            flex-shrink: 0;
-        }
-
-        .logo {
-            width: 40px;
-            height: 40px;
-            object-fit: contain;
-        }
-
-        .lang-btn {
-            background: #ffd700;
-            color: #000;
-            border: none;
-            padding: 4px 8px;
-            border-radius: 6px;
-            font-size: 11px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-
-        .sub-title {
-            text-align: center;
-            font-size: 12px;
-            color: white;
             margin-bottom: 2px;
             flex-shrink: 0;
         }
 
+        .lang-btn {
+            background: #141414;
+            color: #d4af37;
+            border: 1px solid #6e5723;
+            padding: 4px 10px;
+            border-radius: 7px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .logo {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            display: block;
+        }
+
+        .sub-title {
+            text-align: center;
+            font-size: 11px;
+            color: #a89f91;
+            margin-bottom: 1px;
+            flex-shrink: 0;
+            line-height: 1.25;
+        }
+
         .title {
             text-align: center;
-            color: #ffd700;
-            font-size: 16px;
+            color: #d4af37;
+            font-size: 15px;
             font-weight: bold;
-            margin-bottom: 3px;
+            margin-bottom: 2px;
             flex-shrink: 0;
+            line-height: 1.25;
         }
 
         .group-name {
             text-align: center;
-            color: #cbd5e1;
-            font-size: 11px;
-            margin-bottom: 8px;
+            color: #8f8a82;
+            font-size: 10.5px;
+            margin-bottom: 6px;
             flex-shrink: 0;
+            line-height: 1.25;
         }
 
         .content-scroll {
@@ -101,27 +109,34 @@
             -webkit-overflow-scrolling: touch;
             overscroll-behavior: contain;
             touch-action: pan-y;
-            padding: 2px 1px 8px;
+            scrollbar-width: thin;
+            scrollbar-color: #6e5723 #121212;
+            padding-left: 2px;
         }
 
         .section {
-            background: #0f172a;
-            border: 1px solid #ffd700;
-            border-radius: 8px;
-            padding: 12px;
-            margin-bottom: 10px;
+            background: #141414;
+            border: 1px solid #303030;
+            border-radius: 10px;
+            padding: 10px 11px;
+            margin-bottom: 8px;
+        }
+
+        .section:last-child {
+            margin-bottom: 0;
         }
 
         .section h3 {
-            color: #ffd700;
-            font-size: 15px;
-            margin: 0 0 8px;
+            color: #d4af37;
+            font-size: 12.5px;
+            margin: 0 0 6px;
+            line-height: 1.35;
         }
 
         .section p {
-            color: #e2e8f0;
-            font-size: 13px;
-            line-height: 1.9;
+            color: #b8b0a2;
+            font-size: 11.5px;
+            line-height: 1.8;
             margin: 0;
         }
 
@@ -131,21 +146,24 @@
             flex-shrink: 0;
             text-align: center;
             text-decoration: none;
-            background: #ffd700;
-            color: #000;
-            padding: 9px;
-            border-radius: 7px;
+            background: linear-gradient(180deg, #dfb84c 0%, #a88226 100%);
+            border: 1px solid #ebd07a;
+            color: #111111;
+            padding: 8px;
+            border-radius: 8px;
             font-size: 13px;
             font-weight: bold;
-            margin-top: 8px;
+            margin-top: 6px;
+            line-height: 1.25;
         }
 
         .footer {
             text-align: center;
-            color: #ffd700;
-            font-size: 10px;
-            margin-top: 7px;
+            color: #8f8a82;
+            font-size: 10.5px;
+            margin-top: 4px;
             flex-shrink: 0;
+            line-height: 1.2;
         }
     </style>
 </head>
@@ -168,7 +186,7 @@
     </div>
 
     <div class="group-name" id="groupName">
-        حاسبة أذون الخزانة المصرية
+        مؤشرات وحاسبة أذون الخزانة المصرية
     </div>
 
     <div class="content-scroll">
@@ -254,23 +272,22 @@
     </div>
 
     <a href="index.html" class="back-btn" id="backBtn">
-        العودة للحاسبة
+        العودة إلى الحاسبة الرئيسية
     </a>
 
-    <div class="footer">
-        Developed by Tarek Metwally
+    <div class="footer" id="footerCredit">
+        أ/ طارق متولي
     </div>
 
 </div>
 
 <script>
+    const LANGUAGE_KEY = 'treasuryLanguage';
     let isAr = true;
 
     const $ = id => document.getElementById(id);
 
-    function toggleLang() {
-        isAr = !isAr;
-
+    function applyLanguage() {
         document.documentElement.lang = isAr ? 'ar' : 'en';
         document.documentElement.dir = isAr ? 'rtl' : 'ltr';
 
@@ -285,8 +302,8 @@
             : 'Privacy Policy';
 
         $('groupName').innerText = isAr
-            ? 'حاسبة أذون الخزانة المصرية'
-            : 'Egyptian Treasury Bills Calculator';
+            ? 'مؤشرات وحاسبة أذون الخزانة المصرية'
+            : 'Egyptian Treasury Bills Indicators & Calculator';
 
         const translations = [
             [
@@ -334,19 +351,31 @@
         ];
 
         translations.forEach((item, index) => {
-            $('heading' + (index + 1)).innerText =
-                isAr ? item[0] : item[1];
-
-            $('text' + (index + 1)).innerText =
-                isAr ? item[2] : item[3];
+            $('heading' + (index + 1)).innerText = isAr ? item[0] : item[1];
+            $('text' + (index + 1)).innerText = isAr ? item[2] : item[3];
         });
 
         $('backBtn').innerText = isAr
-            ? 'العودة للحاسبة'
-            : 'Back to Calculator';
+            ? 'العودة إلى الحاسبة الرئيسية'
+            : 'Back to Main Calculator';
+
+        $('footerCredit').innerText = isAr
+            ? 'أ/ طارق متولي'
+            : 'By Tarek Metwally';
     }
+
+    function toggleLang() {
+        isAr = !isAr;
+        localStorage.setItem(LANGUAGE_KEY, isAr ? 'ar' : 'en');
+        applyLanguage();
+    }
+
+    (function loadLanguage() {
+        const saved = localStorage.getItem(LANGUAGE_KEY);
+        isAr = saved !== 'en';
+        applyLanguage();
+    })();
 </script>
 
 </body>
 </html>
-

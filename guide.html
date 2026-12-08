@@ -25,10 +25,13 @@ body {
     background: #070707;
     color: #f3efe6;
     font-family: system-ui, -apple-system, sans-serif;
-    padding: 6px 8px;
-    padding-top: max(6px, env(safe-area-inset-top));
-    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding:
+        max(6px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(6px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
     user-select: none;
+    touch-action: manipulation;
 }
 
 .container {
@@ -184,195 +187,95 @@ body {
 
 <body>
 <div class="container">
-
     <div class="top-row">
         <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
         <img src="logo.png" class="logo" alt="Logo">
     </div>
 
-    <div class="sub-title" id="subTitle">جروب عملاء البنوك المصرية</div>
+    <div class="sub-title" id="subTitle"></div>
+    <div class="title" id="pageTitle"></div>
+    <div class="description" id="description"></div>
+    <div class="chapters-scroll" id="chaptersList"></div>
 
-    <div class="title" id="pageTitle">دليل أذون الخزانة المصرية</div>
-
-    <div class="description" id="description">
-        دليلك للتعرف على أذون الخزانة المصرية وكيفية شرائها وحساب عوائدها.
-    </div>
-
-    <div class="chapters-scroll">
-
-        <a href="chapters.html?chapter=1" class="chapter">
-            <span>
-                <span class="chapter-number" id="number1">الباب الأول:</span>
-                <span id="title1"> التعريف بأذون الخزانة المصرية</span>
-            </span>
-            <span class="arrow">‹</span>
-        </a>
-
-        <a href="chapters.html?chapter=2" class="chapter">
-            <span>
-                <span class="chapter-number" id="number2">الباب الثاني:</span>
-                <span id="title2"> كيف تشتري أذون الخزانة؟</span>
-            </span>
-            <span class="arrow">‹</span>
-        </a>
-
-        <a href="chapters.html?chapter=3" class="chapter">
-            <span>
-                <span class="chapter-number" id="number3">الباب الثالث:</span>
-                <span id="title3"> كيف تُحسب أرباح أذون الخزانة؟</span>
-            </span>
-            <span class="arrow">‹</span>
-        </a>
-
-        <a href="chapters.html?chapter=4" class="chapter">
-            <span>
-                <span class="chapter-number" id="number4">الباب الرابع:</span>
-                <span id="title4"> السوق الأولي والسوق الثانوي</span>
-            </span>
-            <span class="arrow">‹</span>
-        </a>
-
-        <a href="chapters.html?chapter=5" class="chapter">
-            <span>
-                <span class="chapter-number" id="number5">الباب الخامس:</span>
-                <span id="title5"> الضرائب على أذون الخزانة</span>
-            </span>
-            <span class="arrow">‹</span>
-        </a>
-
-        <a href="chapters.html?chapter=6" class="chapter">
-            <span>
-                <span class="chapter-number" id="number6">الباب السادس:</span>
-                <span id="title6"> الأسئلة الشائعة</span>
-            </span>
-            <span class="arrow">‹</span>
-        </a>
-
-        <a href="chapters.html?chapter=7" class="chapter">
-            <span>
-                <span class="chapter-number" id="number7">الباب السابع:</span>
-                <span id="title7"> مؤشرات أذون الخزانة</span>
-            </span>
-            <span class="arrow">‹</span>
-        </a>
-
-        <a href="chapters.html?chapter=8" class="chapter">
-            <span>
-                <span class="chapter-number" id="number8">الباب الثامن:</span>
-                <span id="title8"> حفظ العمليتين والمساعد الذكي</span>
-            </span>
-            <span class="arrow">‹</span>
-        </a>
-
-    </div>
-
-    <a href="index.html" class="back-btn" id="backBtn">
-        العودة إلى الحاسبة الرئيسية
-    </a>
-
-    <div class="footer" id="footerCredit">أ/ طارق متولي</div>
-
+    <a href="index.html" class="back-btn" id="backBtn"></a>
+    <div class="footer" id="footerCredit"></div>
 </div>
 
 <script>
 const LANGUAGE_KEY = 'treasuryLanguage';
-let isAr = true;
-
 const $ = id => document.getElementById(id);
 
+let isAr = true;
+
+const UI_TEXT = {
+    langBtn: ['English', 'العربية'],
+    subTitle: ['جروب عملاء البنوك المصرية', 'Egyptian Bank Clients Group'],
+    pageTitle: ['دليل أذون الخزانة المصرية', 'Egyptian Treasury Bills Guide'],
+    description: [
+        'دليلك للتعرف على أذون الخزانة المصرية وكيفية شرائها وحساب عوائدها.',
+        'Your guide to understanding Egyptian Treasury Bills, how to purchase them and calculate their returns.'
+    ],
+    backBtn: ['العودة إلى الحاسبة الرئيسية', 'Back to Main Calculator'],
+    footerCredit: ['أ/ طارق متولي', 'By Tarek Metwally']
+};
+
+const CHAPTERS = [
+    ['الباب الأول:', 'Chapter One:', 'التعريف بأذون الخزانة المصرية', 'Introduction to Egyptian Treasury Bills'],
+    ['الباب الثاني:', 'Chapter Two:', 'كيف تشتري أذون الخزانة؟', 'How to Buy Treasury Bills'],
+    ['الباب الثالث:', 'Chapter Three:', 'كيف تُحسب أرباح أذون الخزانة؟', 'How Are Treasury Bills Returns Calculated?'],
+    ['الباب الرابع:', 'Chapter Four:', 'السوق الأولي والسوق الثانوي', 'Primary and Secondary Markets'],
+    ['الباب الخامس:', 'Chapter Five:', 'الضرائب على أذون الخزانة', 'Taxes on Treasury Bills'],
+    ['الباب السادس:', 'Chapter Six:', 'الأسئلة الشائعة', 'Frequently Asked Questions'],
+    ['الباب السابع:', 'Chapter Seven:', 'مؤشرات أذون الخزانة', 'Treasury Bills Indicators'],
+    ['الباب الثامن:', 'Chapter Eight:', 'حفظ العمليتين والمساعد الذكي', 'Saved Operations and Smart Assistant']
+];
+
+function renderChapters() {
+    const arrow = isAr ? '‹' : '›';
+    $('chaptersList').innerHTML = CHAPTERS.map((ch, idx) => {
+        const num = idx + 1;
+        const label = isAr ? ch[0] : ch[1];
+        const title = isAr ? ch[2] : ch[3];
+        return `
+            <a href="chapters.html?chapter=${num}" class="chapter">
+                <span>
+                    <span class="chapter-number">${label}</span>
+                    <span> ${title}</span>
+                </span>
+                <span class="arrow">${arrow}</span>
+            </a>
+        `;
+    }).join('');
+}
+
 function applyLanguage() {
+    const idx = isAr ? 0 : 1;
     document.documentElement.lang = isAr ? 'ar' : 'en';
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
 
-    $('langBtn').innerText = isAr ? 'English' : 'العربية';
-
-    $('subTitle').innerText = isAr
-        ? 'جروب عملاء البنوك المصرية'
-        : 'Egyptian Bank Clients Group';
-
-    $('pageTitle').innerText = isAr
-        ? 'دليل أذون الخزانة المصرية'
-        : 'Egyptian Treasury Bills Guide';
-
-    $('description').innerText = isAr
-        ? 'دليلك للتعرف على أذون الخزانة المصرية وكيفية شرائها وحساب عوائدها.'
-        : 'Your guide to understanding Egyptian Treasury Bills, how to purchase them and calculate their returns.';
-
-    const chapters = [
-        [
-            'الباب الأول:', 'Chapter One:',
-            'التعريف بأذون الخزانة المصرية',
-            'Introduction to Egyptian Treasury Bills'
-        ],
-        [
-            'الباب الثاني:', 'Chapter Two:',
-            'كيف تشتري أذون الخزانة؟',
-            'How to Buy Treasury Bills'
-        ],
-        [
-            'الباب الثالث:', 'Chapter Three:',
-            'كيف تُحسب أرباح أذون الخزانة؟',
-            'How Are Treasury Bills Returns Calculated?'
-        ],
-        [
-            'الباب الرابع:', 'Chapter Four:',
-            'السوق الأولي والسوق الثانوي',
-            'Primary and Secondary Markets'
-        ],
-        [
-            'الباب الخامس:', 'Chapter Five:',
-            'الضرائب على أذون الخزانة',
-            'Taxes on Treasury Bills'
-        ],
-        [
-            'الباب السادس:', 'Chapter Six:',
-            'الأسئلة الشائعة',
-            'Frequently Asked Questions'
-        ],
-        [
-            'الباب السابع:', 'Chapter Seven:',
-            'مؤشرات أذون الخزانة',
-            'Treasury Bills Indicators'
-        ],
-        [
-            'الباب الثامن:', 'Chapter Eight:',
-            'حفظ العمليتين والمساعد الذكي',
-            'Saved Operations and Smart Assistant'
-        ]
-    ];
-
-    chapters.forEach((chapter, index) => {
-        const n = index + 1;
-
-        $('number' + n).innerText = isAr ? chapter[0] : chapter[1];
-        $('title' + n).innerText = ' ' + (isAr ? chapter[2] : chapter[3]);
+    Object.entries(UI_TEXT).forEach(([id, texts]) => {
+        if ($(id)) $(id).innerText = texts[idx];
     });
 
-    document.querySelectorAll('.arrow').forEach(el => {
-        el.textContent = isAr ? '‹' : '›';
-    });
-
-    $('backBtn').innerText = isAr
-        ? 'العودة إلى الحاسبة الرئيسية'
-        : 'Back to Main Calculator';
-
-    $('footerCredit').innerText = isAr
-        ? 'أ/ طارق متولي'
-        : 'By Tarek Metwally';
+    renderChapters();
 }
 
 function toggleLang() {
     isAr = !isAr;
-    localStorage.setItem(LANGUAGE_KEY, isAr ? 'ar' : 'en');
+    try {
+        localStorage.setItem(LANGUAGE_KEY, isAr ? 'ar' : 'en');
+    } catch (_) {}
     applyLanguage();
 }
 
-(function loadLanguage() {
-    const saved = localStorage.getItem(LANGUAGE_KEY);
-    isAr = saved !== 'en';
+window.addEventListener('DOMContentLoaded', () => {
+    try {
+        isAr = localStorage.getItem(LANGUAGE_KEY) !== 'en';
+    } catch (_) {
+        isAr = true;
+    }
     applyLanguage();
-})();
+});
 </script>
-
 </body>
 </html>

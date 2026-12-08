@@ -1,14 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta name="theme-color" content="#ffd700">
-<title>المساعد الذكي</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#d4af37">
+<title>المساعد الذكي - جروب عملاء البنوك المصرية</title>
 
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 html, body {
     width: 100%;
@@ -17,23 +18,29 @@ html, body {
     margin: 0;
     padding: 0;
     overflow: hidden;
+    overscroll-behavior: none;
 }
 
 body {
-    background: #0f172a;
-    color: white;
-    font-family: Arial, sans-serif;
+    background: #070707;
+    color: #f3efe6;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 6px 8px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    user-select: none;
 }
 
 .container {
-    width: calc(100% - 16px);
+    width: 100%;
     max-width: 420px;
-    height: calc(100% - 16px);
-    margin: 8px auto;
-    padding: 12px;
-    background: #1e293b;
-    border: 2px solid #ffd700;
-    border-radius: 14px;
+    height: 100%;
+    margin: auto;
+    padding: 9px 12px;
+    background: #0c0c0c;
+    border: 1px solid #8c6f2e;
+    border-radius: 16px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
     display: grid;
     grid-template-rows: auto auto minmax(0, 1fr) auto auto;
     overflow: hidden;
@@ -43,27 +50,34 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-}
-
-.logo {
-    width: 48px;
-    height: auto;
+    margin-bottom: 2px;
 }
 
 .lang {
-    background: #ffd700;
-    color: #111;
-    border: 0;
+    background: #141414;
+    color: #d4af37;
+    border: 1px solid #6e5723;
     border-radius: 7px;
-    padding: 9px 15px;
-    font-weight: bold;
+    padding: 4px 10px;
+    font-weight: 600;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
 }
 
 h1 {
     text-align: center;
-    color: #ffd700;
-    font-size: 23px;
-    margin: 12px 0;
+    color: #d4af37;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 1px 0 5px;
+    line-height: 1.25;
 }
 
 .content-scroll {
@@ -74,112 +88,132 @@ h1 {
     -webkit-overflow-scrolling: touch;
     overscroll-behavior: contain;
     scrollbar-width: thin;
+    scrollbar-color: #6e5723 #121212;
+    padding-left: 2px;
 }
 
 .intro {
     text-align: center;
-    color: #cbd5e1;
-    font-size: 13px;
-    line-height: 1.9;
-    margin-bottom: 16px;
-    padding: 10px;
-    background: #0f172a;
-    border: 1px solid #64748b;
+    color: #a89f91;
+    font-size: 11px;
+    line-height: 1.65;
+    margin-bottom: 8px;
+    padding: 7px 9px;
+    background: #121212;
+    border: 1px solid #2e291d;
     border-radius: 9px;
 }
 
 .steps {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 8px;
 }
 
 .step {
-    background: linear-gradient(145deg, #172554, #0f1d43);
-    border: 1px solid #b99b39;
-    border-radius: 12px;
-    padding: 15px 12px;
-    min-height: 110px;
+    background: #141414;
+    border: 1px solid #303030;
+    border-radius: 10px;
+    padding: 10px 11px;
 }
 
 .step-head {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 6px;
 }
 
 .number {
-    width: 29px;
-    height: 29px;
-    flex: 0 0 29px;
+    width: 22px;
+    height: 22px;
+    flex: 0 0 22px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #ffd700;
-    color: #172033;
+    background: #19160e;
+    border: 1px solid #9e7e34;
+    color: #e5c453;
     font-weight: bold;
-    font-size: 14px;
+    font-size: 11px;
 }
 
 .step-title {
-    color: #f8d94c;
-    font-size: 15px;
+    color: #d4af37;
+    font-size: 12.5px;
     font-weight: bold;
-    line-height: 1.5;
+    line-height: 1.3;
 }
 
 .step-value {
-    color: white;
-    font-size: 20px;
+    color: #ffffff;
+    font-size: 15px;
     font-weight: bold;
-    margin: 8px 0 12px;
+    margin: 4px 0 7px;
     direction: ltr;
     text-align: right;
     overflow-wrap: anywhere;
 }
 
 .step-description {
-    color: #dbe4f0;
-    font-size: 14px;
-    line-height: 2;
-    border-top: 1px solid #52617d;
-    padding-top: 10px;
+    color: #b8b0a2;
+    font-size: 11.5px;
+    line-height: 1.75;
+    border-top: 1px solid #262626;
+    padding-top: 6px;
     overflow-wrap: anywhere;
+}
+
+.step.net-step .step-title {
+    color: #6ee7b7;
+}
+
+.step.net-step .step-value {
+    color: #4ade80;
+}
+
+.step.annual-step .step-title {
+    color: #e5c453;
+}
+
+.step.annual-step .step-value {
+    color: #fde047;
 }
 
 .empty {
     text-align: center;
-    color: #cbd5e1;
-    padding: 30px 12px;
-    line-height: 2;
-    background: #0f172a;
-    border: 1px solid #64748b;
+    color: #9c9589;
+    font-size: 12px;
+    padding: 24px 12px;
+    line-height: 1.8;
+    background: #121212;
+    border: 1px solid #2e291d;
     border-radius: 10px;
 }
 
 .back {
     display: block;
     width: 100%;
-    margin-top: 10px;
-    padding: 12px;
-    border: 0;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid #ebd07a;
     border-radius: 8px;
-    background: #ffd700;
-    color: #172033;
-    font-size: 15px;
+    background: linear-gradient(180deg, #dfb84c 0%, #a88226 100%);
+    color: #111111;
+    font-size: 13px;
     font-weight: bold;
     text-decoration: none;
     text-align: center;
+    line-height: 1.25;
 }
 
 .footer {
     text-align: center;
-    color: #ffd700;
-    font-size: 11px;
-    margin-top: 9px;
-    padding-bottom: 2px;
+    color: #8f8a82;
+    font-size: 10.5px;
+    line-height: 1.2;
+    margin-top: 4px;
 }
 </style>
 </head>
@@ -189,8 +223,8 @@ h1 {
 <div class="container">
 
     <div class="header">
-        <img src="logo.png" class="logo" alt="شعار الجروب">
         <button class="lang" id="langBtn" onclick="toggleLanguage()">English</button>
+        <img src="logo.png" class="logo" alt="شعار الجروب">
     </div>
 
     <h1 id="pageTitle">المساعد الذكي</h1>
@@ -208,8 +242,8 @@ h1 {
         العودة إلى الحاسبة الرئيسية
     </a>
 
-    <div class="footer">
-        Developed by Tarek Metwally
+    <div class="footer" id="footerCredit">
+        أ/ طارق متولي
     </div>
 
 </div>
@@ -326,15 +360,15 @@ function getValue(data, key) {
     return null;
 }
 
-function fmt(value) {
+function fmt(value, decimals = 2) {
     if (value === null || value === undefined || value === '') {
         return '—';
     }
 
     if (typeof value === 'number') {
         return value.toLocaleString('en-US', {
-            minimumFractionDigits: 2,
-            maximumFractionDigits: 2
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
         });
     }
 
@@ -376,15 +410,17 @@ function render() {
             value = (marketText || '—') + ' • ' +
                     (days ?? '—') + (isAr ? ' يوم' : ' Days');
         } else {
-            value = fmt(getValue(data, step.key));
+            value = fmt(getValue(data, step.key), step.key === 'annual' ? 3 : 2);
 
             if (step.key === 'rate' || step.key === 'annual') {
                 if (value !== '—') value += '%';
             }
         }
 
+        const extraClass = step.key === 'net' ? ' net-step' : (step.key === 'annual' ? ' annual-step' : '');
+
         return `
-            <section class="step">
+            <section class="step${extraClass}">
                 <div class="step-head">
                     <span class="number">${index + 1}</span>
                     <span class="step-title">${step.title[isAr ? 0 : 1]}</span>
@@ -431,6 +467,11 @@ function applyLanguage() {
         ? 'العودة إلى الحاسبة الرئيسية'
         : 'Back to Main Calculator';
 
+    document.getElementById('footerCredit').textContent =
+        isAr
+        ? 'أ/ طارق متولي'
+        : 'By Tarek Metwally';
+
     render();
 }
 
@@ -445,4 +486,3 @@ loadLanguage();
 
 </body>
 </html>
-

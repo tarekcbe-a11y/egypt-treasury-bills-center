@@ -25,10 +25,13 @@ body {
     background: #070707;
     color: #f3efe6;
     font-family: system-ui, -apple-system, sans-serif;
-    padding: 6px 8px;
-    padding-top: max(6px, env(safe-area-inset-top));
-    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding:
+        max(6px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(6px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
     user-select: none;
+    touch-action: manipulation;
 }
 
 .container {
@@ -221,7 +224,6 @@ h1 {
 <body>
 
 <div class="container">
-
     <div class="header">
         <button class="lang" id="langBtn" onclick="toggleLanguage()">English</button>
         <img src="logo.png" class="logo" alt="شعار الجروب">
@@ -230,22 +232,12 @@ h1 {
     <h1 id="pageTitle">المساعد الذكي</h1>
 
     <div class="content-scroll" id="contentScroll">
-        <div class="intro" id="intro">
-            شرح تفصيلي لنتائج عملية حساب أذون الخزانة،
-            وفق البيانات المسجلة في الحاسبة الرئيسية.
-        </div>
-
+        <div class="intro" id="intro"></div>
         <div class="steps" id="steps"></div>
     </div>
 
-    <a href="index.html" class="back" id="backBtn">
-        العودة إلى الحاسبة الرئيسية
-    </a>
-
-    <div class="footer" id="footerCredit">
-        أ/ طارق متولي
-    </div>
-
+    <a href="index.html" class="back" id="backBtn"></a>
+    <div class="footer" id="footerCredit"></div>
 </div>
 
 <script>
@@ -254,11 +246,39 @@ const LANGUAGE_KEY = 'treasuryLanguage';
 
 let isAr = true;
 
-const stepInfo = [
+const UI_TEXT = {
+    langBtn: ['English', 'العربية'],
+    pageTitle: ['المساعد الذكي', 'Smart Assistant'],
+    intro: [
+        'شرح تفصيلي لنتائج عملية حساب أذون الخزانة، وفق البيانات المسجلة في الحاسبة الرئيسية.',
+        'A detailed explanation of the Treasury Bills calculation based on the data recorded in the main calculator.'
+    ],
+    backBtn: ['العودة إلى الحاسبة الرئيسية', 'Back to Main Calculator'],
+    footerCredit: ['أ/ طارق متولي', 'By Tarek Metwally'],
+    empty: [
+        'لا توجد عملية حساب مكتملة لشرحها حتى الآن. ارجع إلى الحاسبة واضغط على «احسب الآن».',
+        'No completed calculation is available yet. Return to the calculator and press Calculate Now.'
+    ]
+};
+
+const FIELD_ALIASES = {
+    nominal: ['nominal', 'P'],
+    rate: ['rate', 'R'],
+    days: ['days', 'duration', 'D'],
+    market: ['market', 'marketName'],
+    price: ['price', 'purchasePrice'],
+    discount: ['discount', 'profit', 'grossProfit'],
+    tax: ['tax'],
+    net: ['netProfit', 'net'],
+    maturity: ['finalAmount', 'maturity', 'total'],
+    annual: ['annualYield', 'yield']
+};
+
+const STEPS = [
     {
         key: 'nominal',
         title: ['القيمة الاسمية', 'Nominal Value'],
-        description: [
+        desc: [
             'هي القيمة الاسمية للأذون التي تم إدخالها في الحاسبة، والتي تُستخدم أساسًا لحساب قيمة الشراء والخصم والضريبة.',
             'The nominal face value entered into the calculator. It is the basis for calculating the purchase value, discount and tax.'
         ]
@@ -266,7 +286,7 @@ const stepInfo = [
     {
         key: 'marketDays',
         title: ['السوق والمدة', 'Market and Duration'],
-        description: [
+        desc: [
             'يوضح هذا الجزء السوق المختار، سواء السوق الأولي أو الثانوي، وعدد الأيام المحدد لاستحقاق الأذون.',
             'Shows the selected market, primary or secondary, and the selected number of days until maturity.'
         ]
@@ -274,7 +294,7 @@ const stepInfo = [
     {
         key: 'rate',
         title: ['سعر العائد', 'Yield Rate'],
-        description: [
+        desc: [
             'هو معدل العائد السنوي المدخل في الحاسبة، ويُستخدم في تحديد معامل القيمة الحالية وسعر الشراء.',
             'The annual yield rate entered in the calculator. It is used to determine the present-value factor and purchase price.'
         ]
@@ -282,7 +302,7 @@ const stepInfo = [
     {
         key: 'price',
         title: ['قيمة الشراء', 'Purchase Value'],
-        description: [
+        desc: [
             'تمثل المبلغ المدفوع لشراء الأذون بعد تطبيق معامل الخصم المرتبط بسعر العائد ومدة الأذون.',
             'The amount paid to purchase the bills after applying the discount factor based on the yield rate and duration.'
         ]
@@ -290,7 +310,7 @@ const stepInfo = [
     {
         key: 'discount',
         title: ['خصم الشراء المسترد', 'Purchase Discount Returned'],
-        description: [
+        desc: [
             'يمثل الفرق بين القيمة الاسمية وقيمة الشراء، وهو إجمالي الخصم الناتج عن شراء الأذون بأقل من قيمتها الاسمية.',
             'The difference between the nominal value and the purchase value. It represents the gross discount from purchasing below face value.'
         ]
@@ -298,7 +318,7 @@ const stepInfo = [
     {
         key: 'tax',
         title: ['الضريبة (20%)', 'Tax (20%)'],
-        description: [
+        desc: [
             'تمثل الضريبة المحسوبة بنسبة 20% من إجمالي خصم الشراء.',
             'The tax calculated at 20% of the gross purchase discount.'
         ]
@@ -306,7 +326,7 @@ const stepInfo = [
     {
         key: 'net',
         title: ['الربح الصافي', 'Net Profit'],
-        description: [
+        desc: [
             'هو إجمالي خصم الشراء بعد خصم الضريبة المحسوبة.',
             'The gross purchase discount after deducting the calculated tax.'
         ]
@@ -314,7 +334,7 @@ const stepInfo = [
     {
         key: 'maturity',
         title: ['المبلغ المسترد', 'Amount at Maturity'],
-        description: [
+        desc: [
             'هو إجمالي المبلغ الناتج عن قيمة الشراء مضافًا إليها الربح الصافي، وفق نتائج العملية المحسوبة.',
             'The total amount resulting from adding the net profit to the purchase value, according to the calculated operation.'
         ]
@@ -322,166 +342,116 @@ const stepInfo = [
     {
         key: 'annual',
         title: ['نسبة العائد السنوي', 'Annual Yield'],
-        description: [
+        desc: [
             'توضح نسبة العائد الصافي بعد الضريبة محسوبة على أساس سنوي وفق مدة الأذون.',
             'The net yield after tax, annualized according to the bill duration.'
         ]
     }
 ];
 
+const langIdx = () => (isAr ? 0 : 1);
+
 function readCalculation() {
     try {
         return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
-    } catch (e) {
+    } catch (_) {
         return null;
     }
 }
 
 function getValue(data, key) {
-    const aliases = {
-        nominal: ['nominal', 'P'],
-        rate: ['rate', 'R'],
-        days: ['days', 'duration', 'D'],
-        market: ['market', 'marketName'],
-        price: ['price', 'purchasePrice'],
-        discount: ['discount', 'profit', 'grossProfit'],
-        tax: ['tax'],
-        net: ['netProfit', 'net'],
-        maturity: ['finalAmount', 'maturity', 'total'],
-        annual: ['annualYield', 'yield']
-    };
-
-    for (const name of aliases[key] || []) {
-        if (data[name] !== undefined && data[name] !== null) {
-            return data[name];
-        }
+    for (const name of FIELD_ALIASES[key] || []) {
+        if (data[name] !== undefined && data[name] !== null) return data[name];
     }
-
     return null;
 }
 
 function fmt(value, decimals = 2) {
-    if (value === null || value === undefined || value === '') {
-        return '—';
-    }
-
+    if (value === null || value === undefined || value === '') return '—';
     if (typeof value === 'number') {
         return value.toLocaleString('en-US', {
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals
         });
     }
-
     return String(value);
+}
+
+function formatStepValue(data, key) {
+    const idx = langIdx();
+    if (key === 'marketDays') {
+        const market = getValue(data, 'market');
+        const days = getValue(data, 'days');
+        const marketMap = {
+            primary: isAr ? 'السوق الأولي' : 'Primary Market',
+            secondary: isAr ? 'السوق الثانوي' : 'Secondary Market'
+        };
+        const marketLabel = marketMap[market] || market || '—';
+        const dayLabel = days ?? '—';
+        return `${marketLabel} • ${dayLabel}${isAr ? ' يوم' : ' Days'}`;
+    }
+
+    const formatted = fmt(getValue(data, key), key === 'annual' ? 3 : 2);
+    if ((key === 'rate' || key === 'annual') && formatted !== '—') {
+        return `${formatted}%`;
+    }
+    return formatted;
 }
 
 function render() {
     const data = readCalculation();
-    const steps = document.getElementById('steps');
+    const stepsEl = document.getElementById('steps');
+    const idx = langIdx();
 
     if (!data) {
-        steps.innerHTML = `
-            <div class="empty">
-                ${isAr
-                ? 'لا توجد عملية حساب مكتملة لشرحها حتى الآن. ارجع إلى الحاسبة واضغط على «احسب الآن».'
-                : 'No completed calculation is available yet. Return to the calculator and press Calculate Now.'}
-            </div>
-        `;
+        stepsEl.innerHTML = `<div class="empty">${UI_TEXT.empty[idx]}</div>`;
         return;
     }
 
-    steps.innerHTML = stepInfo.map((step, index) => {
-        let value = '—';
-
-        if (step.key === 'marketDays') {
-            const market = getValue(data, 'market');
-            const days = getValue(data, 'days');
-
-            let marketText = market;
-
-            if (market === 'primary') {
-                marketText = isAr ? 'السوق الأولي' : 'Primary Market';
-            }
-
-            if (market === 'secondary') {
-                marketText = isAr ? 'السوق الثانوي' : 'Secondary Market';
-            }
-
-            value = (marketText || '—') + ' • ' +
-                    (days ?? '—') + (isAr ? ' يوم' : ' Days');
-        } else {
-            value = fmt(getValue(data, step.key), step.key === 'annual' ? 3 : 2);
-
-            if (step.key === 'rate' || step.key === 'annual') {
-                if (value !== '—') value += '%';
-            }
-        }
-
+    stepsEl.innerHTML = STEPS.map((step, i) => {
         const extraClass = step.key === 'net' ? ' net-step' : (step.key === 'annual' ? ' annual-step' : '');
-
         return `
             <section class="step${extraClass}">
                 <div class="step-head">
-                    <span class="number">${index + 1}</span>
-                    <span class="step-title">${step.title[isAr ? 0 : 1]}</span>
+                    <span class="number">${i + 1}</span>
+                    <span class="step-title">${step.title[idx]}</span>
                 </div>
-
-                <div class="step-value">${value}</div>
-
-                <div class="step-description">
-                    ${step.description[isAr ? 0 : 1]}
-                </div>
+                <div class="step-value">${formatStepValue(data, step.key)}</div>
+                <div class="step-description">${step.desc[idx]}</div>
             </section>
         `;
     }).join('');
 }
 
-function toggleLanguage() {
-    isAr = !isAr;
-
-    localStorage.setItem(
-        LANGUAGE_KEY,
-        isAr ? 'ar' : 'en'
-    );
-
-    applyLanguage();
-}
-
 function applyLanguage() {
+    const idx = langIdx();
     document.documentElement.lang = isAr ? 'ar' : 'en';
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
 
-    document.getElementById('langBtn').textContent =
-        isAr ? 'English' : 'العربية';
-
-    document.getElementById('pageTitle').textContent =
-        isAr ? 'المساعد الذكي' : 'Smart Assistant';
-
-    document.getElementById('intro').textContent =
-        isAr
-        ? 'شرح تفصيلي لنتائج عملية حساب أذون الخزانة، وفق البيانات المسجلة في الحاسبة الرئيسية.'
-        : 'A detailed explanation of the Treasury Bills calculation based on the data recorded in the main calculator.';
-
-    document.getElementById('backBtn').textContent =
-        isAr
-        ? 'العودة إلى الحاسبة الرئيسية'
-        : 'Back to Main Calculator';
-
-    document.getElementById('footerCredit').textContent =
-        isAr
-        ? 'أ/ طارق متولي'
-        : 'By Tarek Metwally';
+    Object.entries(UI_TEXT).forEach(([id, texts]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = texts[idx];
+    });
 
     render();
 }
 
-function loadLanguage() {
-    const saved = localStorage.getItem(LANGUAGE_KEY);
-    isAr = saved !== 'en';
+function toggleLanguage() {
+    isAr = !isAr;
+    try {
+        localStorage.setItem(LANGUAGE_KEY, isAr ? 'ar' : 'en');
+    } catch (_) {}
     applyLanguage();
 }
 
-loadLanguage();
+window.addEventListener('DOMContentLoaded', () => {
+    try {
+        isAr = localStorage.getItem(LANGUAGE_KEY) !== 'en';
+    } catch (_) {
+        isAr = true;
+    }
+    applyLanguage();
+});
 </script>
 
 </body>

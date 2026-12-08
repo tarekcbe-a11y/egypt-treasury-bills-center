@@ -25,11 +25,13 @@ body {
     background: #070707;
     color: #f3efe6;
     font-family: system-ui, -apple-system, sans-serif;
-    padding: 6px 8px;
-    padding-top: max(6px, env(safe-area-inset-top));
-    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    padding:
+        max(6px, env(safe-area-inset-top))
+        max(8px, env(safe-area-inset-right))
+        max(6px, env(safe-area-inset-bottom))
+        max(8px, env(safe-area-inset-left));
     user-select: none;
-    touch-action: none;
+    touch-action: manipulation;
 }
 
 .container {
@@ -91,7 +93,7 @@ h1 {
 .tab {
     flex: 1;
     min-width: 0;
-    padding: 6px 6px;
+    padding: 6px;
     border-radius: 8px;
     border: 1px solid #333333;
     background: #141414;
@@ -209,38 +211,43 @@ h1 {
 
 <body>
 <div class="container">
-
     <div class="header">
         <button class="lang" id="langBtn" onclick="toggleLanguage()">English</button>
         <img src="logo.png" class="logo" alt="شعار الجروب">
     </div>
 
-    <h1 id="pageTitle">العمليات المحفوظة</h1>
+    <h1 id="pageTitle"></h1>
 
     <div class="tabs">
-        <button class="tab active" id="tab1" onclick="showOperation(0)">العملية الأولى</button>
-        <button class="tab" id="tab2" onclick="showOperation(1)">العملية الثانية</button>
+        <button class="tab active" id="tab1" onclick="showOperation(0)"></button>
+        <button class="tab" id="tab2" onclick="showOperation(1)"></button>
     </div>
 
     <div class="details" id="details"></div>
 
-    <a href="index.html" class="back" id="backBtn">
-        العودة إلى الحاسبة الرئيسية
-    </a>
-
-    <div class="footer" id="footerCredit">
-        أ/ طارق متولي
-    </div>
-
+    <a href="index.html" class="back" id="backBtn"></a>
+    <div class="footer" id="footerCredit"></div>
 </div>
 
 <script>
 const STORAGE_KEY = 'treasurySavedOperations';
+const LANGUAGE_KEY = 'treasuryLanguage';
+const $ = id => document.getElementById(id);
 
 let isAr = true;
 let selected = 0;
 
-const labels = {
+const UI_TEXT = {
+    langBtn: ['English', 'العربية'],
+    pageTitle: ['العمليات المحفوظة', 'Saved Operations'],
+    tab1: ['العملية الأولى', 'Operation One'],
+    tab2: ['العملية الثانية', 'Operation Two'],
+    backBtn: ['العودة إلى الحاسبة الرئيسية', 'Back to Main Calculator'],
+    footerCredit: ['أ/ طارق متولي', 'By Tarek Metwally'],
+    empty: ['لا توجد عملية محفوظة في هذا الموضع بعد', 'No saved operation in this position yet']
+};
+
+const LABELS = {
     nominal: ['القيمة الاسمية', 'Nominal Value'],
     rate: ['سعر العائد', 'Yield Rate'],
     days: ['المدة', 'Duration'],
@@ -253,100 +260,81 @@ const labels = {
     annual: ['نسبة العائد السنوي', 'Annual Yield']
 };
 
+const ALIASES = {
+    nominal: ['nominal', 'P'],
+    rate: ['rate', 'R'],
+    days: ['days', 'duration', 'D'],
+    market: ['market', 'marketName'],
+    price: ['price', 'purchasePrice'],
+    discount: ['discount', 'profit', 'grossProfit'],
+    tax: ['tax'],
+    net: ['netProfit', 'net'],
+    maturity: ['finalAmount', 'maturity', 'total'],
+    annual: ['annualYield', 'yield']
+};
+
+const FIELD_KEYS = Object.keys(LABELS);
+
 function readOperations() {
     try {
         const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
         return Array.isArray(data) ? data.slice(0, 2) : [];
-    } catch (e) {
+    } catch (_) {
         return [];
     }
 }
 
 function numberText(value, decimals = 2) {
     if (value === undefined || value === null || value === '') return '—';
-
     if (typeof value === 'number') {
         return value.toLocaleString('en-US', {
             minimumFractionDigits: decimals,
             maximumFractionDigits: decimals
         });
     }
-
     return String(value);
 }
 
 function getValue(op, key) {
-    const aliases = {
-        nominal: ['nominal', 'P'],
-        rate: ['rate', 'R'],
-        days: ['days', 'duration', 'D'],
-        market: ['market', 'marketName'],
-        price: ['price', 'purchasePrice'],
-        discount: ['discount', 'profit', 'grossProfit'],
-        tax: ['tax'],
-        net: ['netProfit', 'net'],
-        maturity: ['finalAmount', 'maturity', 'total'],
-        annual: ['annualYield', 'yield']
-    };
-
-    for (const k of aliases[key]) {
+    for (const k of ALIASES[key] || []) {
         if (op[k] !== undefined && op[k] !== null) return op[k];
     }
-
     return null;
 }
 
-function render() {
-    const operations = readOperations();
-    const details = document.getElementById('details');
+function formatFieldDisplay(key, value) {
+    if (key === 'rate' || key === 'annual') {
+        return value !== null ? `${numberText(value, key === 'annual' ? 3 : 2)}%` : '—';
+    }
+    if (key === 'days' && value !== null) {
+        return `${value}${isAr ? ' يوم' : ' Days'}`;
+    }
+    if (key === 'market' && value !== null) {
+        if (value === 'primary') return isAr ? 'السوق الأولي' : 'Primary Market';
+        if (value === 'secondary') return isAr ? 'السوق الثانوي' : 'Secondary Market';
+    }
+    return numberText(value, 2);
+}
 
-    document.getElementById('tab1').classList.toggle('active', selected === 0);
-    document.getElementById('tab2').classList.toggle('active', selected === 1);
+function render() {
+    const idx = isAr ? 0 : 1;
+    const operations = readOperations();
+    const details = $('details');
+
+    $('tab1').classList.toggle('active', selected === 0);
+    $('tab2').classList.toggle('active', selected === 1);
 
     const op = operations[selected];
-
     if (!op) {
-        details.innerHTML = `<div class="empty">${
-            isAr
-            ? 'لا توجد عملية محفوظة في هذا الموضع بعد'
-            : 'No saved operation in this position yet'
-        }</div>`;
+        details.innerHTML = `<div class="empty">${UI_TEXT.empty[idx]}</div>`;
         return;
     }
 
-    const keys = [
-        'nominal', 'rate', 'days', 'market', 'price',
-        'discount', 'tax', 'net', 'maturity', 'annual'
-    ];
-
-    details.innerHTML = keys.map(key => {
-        let value = getValue(op, key);
-        let display = numberText(value, key === 'annual' ? 3 : 2);
-
-        if (key === 'rate' || key === 'annual') {
-            if (value !== null) {
-                display = numberText(value, key === 'annual' ? 3 : 2) + '%';
-            }
-        }
-
-        if (key === 'days' && value !== null) {
-            display = value + (isAr ? ' يوم' : ' Days');
-        }
-
-        if (key === 'market' && value !== null) {
-            if (value === 'primary') {
-                display = isAr ? 'السوق الأولي' : 'Primary Market';
-            }
-
-            if (value === 'secondary') {
-                display = isAr ? 'السوق الثانوي' : 'Secondary Market';
-            }
-        }
-
+    details.innerHTML = FIELD_KEYS.map(key => {
         const extraClass = key === 'net' ? ' net-row' : (key === 'annual' ? ' annual-row' : '');
-
+        const display = formatFieldDisplay(key, getValue(op, key));
         return `<div class="item${extraClass}">
-            <span class="label">${labels[key][isAr ? 0 : 1]}</span>
+            <span class="label">${LABELS[key][idx]}</span>
             <span class="value">${display}</span>
         </div>`;
     }).join('');
@@ -357,54 +345,34 @@ function showOperation(index) {
     render();
 }
 
-function toggleLanguage() {
-    isAr = !isAr;
-
-    localStorage.setItem(
-        'treasuryLanguage',
-        isAr ? 'ar' : 'en'
-    );
-
-    applyLanguage();
-}
-
 function applyLanguage() {
+    const idx = isAr ? 0 : 1;
     document.documentElement.lang = isAr ? 'ar' : 'en';
     document.documentElement.dir = isAr ? 'rtl' : 'ltr';
 
-    document.getElementById('langBtn').textContent =
-        isAr ? 'English' : 'العربية';
-
-    document.getElementById('pageTitle').textContent =
-        isAr ? 'العمليات المحفوظة' : 'Saved Operations';
-
-    document.getElementById('tab1').textContent =
-        isAr ? 'العملية الأولى' : 'Operation One';
-
-    document.getElementById('tab2').textContent =
-        isAr ? 'العملية الثانية' : 'Operation Two';
-
-    document.getElementById('backBtn').textContent =
-        isAr
-        ? 'العودة إلى الحاسبة الرئيسية'
-        : 'Back to Main Calculator';
-
-    document.getElementById('footerCredit').textContent =
-        isAr
-        ? 'أ/ طارق متولي'
-        : 'By Tarek Metwally';
+    Object.entries(UI_TEXT).forEach(([id, texts]) => {
+        if ($(id)) $(id).textContent = texts[idx];
+    });
 
     render();
 }
 
-function loadLanguage() {
-    const saved = localStorage.getItem('treasuryLanguage');
-    isAr = saved !== 'en';
+function toggleLanguage() {
+    isAr = !isAr;
+    try {
+        localStorage.setItem(LANGUAGE_KEY, isAr ? 'ar' : 'en');
+    } catch (_) {}
     applyLanguage();
 }
 
-loadLanguage();
+window.addEventListener('DOMContentLoaded', () => {
+    try {
+        isAr = localStorage.getItem(LANGUAGE_KEY) !== 'en';
+    } catch (_) {
+        isAr = true;
+    }
+    applyLanguage();
+});
 </script>
-
 </body>
 </html>

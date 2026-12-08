@@ -107,9 +107,9 @@ button {
 .brand {
     text-align: center;
     color: #d4af37;
-    font-size: 16.5px;
+    font-size: 16px;
     font-weight: bold;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     flex-shrink: 0;
     line-height: 1.35;
 }
@@ -138,7 +138,7 @@ main {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 6px;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     flex-shrink: 0;
 }
 
@@ -187,7 +187,7 @@ main {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 5px;
-    margin-bottom: 7px;
+    margin-bottom: 6px;
     flex-shrink: 0;
 }
 
@@ -209,11 +209,10 @@ main {
     font-weight: bold;
 }
 
-/* تقليل مساحة الجدول قليلًا لإعطاء العنوان واللوجو راحة أكبر */
+/* الجدول يملأ المساحة المتاحة بالكامل بدون أي فراغ أسفله */
 .table-card {
-    flex: 0.78;
-    min-height: 155px;
-    max-height: 235px;
+    flex: 1;
+    min-height: 0;
     border: 1px solid #6e5723;
     border-radius: 10px;
     overflow: hidden;
@@ -271,7 +270,7 @@ th {
     color: #e5c453;
     font-size: 10px;
     font-weight: bold;
-    padding: 5px 2px;
+    padding: 6px 2px;
     border-bottom: 1px solid #6e5723;
     border-inline: 1px solid #2b2619;
     line-height: 1.3;
@@ -282,7 +281,7 @@ td {
     color: #f3efe6;
     font-size: 11px;
     font-weight: 600;
-    padding: 6px 2px;
+    padding: 7px 2px;
     border-bottom: 1px solid #222222;
     border-inline: 1px solid #1e1e1e;
     line-height: 1.3;

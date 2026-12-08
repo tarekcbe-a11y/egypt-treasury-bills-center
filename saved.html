@@ -1,147 +1,208 @@
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#ffd700">
-<title>العمليات المحفوظة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#d4af37">
+<title>العمليات المحفوظة - جروب عملاء البنوك المصرية</title>
 
 <style>
-*{box-sizing:border-box}
-
-body{
-    margin:0;
-    padding:8px;
-    background:#0f172a;
-    color:white;
-    font-family:Arial,sans-serif;
-    touch-action:pan-y
+* {
+    box-sizing: border-box;
 }
 
-.container{
-    max-width:420px;
-    margin:auto;
-    background:#1e293b;
-    padding:12px;
-    border:2px solid #ffd700;
-    border-radius:14px;
+html, body {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    overscroll-behavior: none;
 }
 
-.header{
-    display:flex;
-    justify-content:space-between;
-    align-items:center
+body {
+    background: #070707;
+    color: #f3efe6;
+    font-family: system-ui, -apple-system, sans-serif;
+    padding: 6px 8px;
+    padding-top: max(6px, env(safe-area-inset-top));
+    padding-bottom: max(6px, env(safe-area-inset-bottom));
+    user-select: none;
+    touch-action: none;
 }
 
-.logo{
-    width:48px;
-    height:auto
+.container {
+    width: 100%;
+    max-width: 420px;
+    height: 100%;
+    margin: auto;
+    background: #0c0c0c;
+    padding: 9px 12px;
+    border-radius: 16px;
+    border: 1px solid #8c6f2e;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
 }
 
-.lang{
-    background:#ffd700;
-    color:#111;
-    border:0;
-    border-radius:7px;
-    padding:9px 15px;
-    font-weight:bold
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2px;
 }
 
-h1{
-    text-align:center;
-    color:#ffd700;
-    font-size:23px;
-    margin:12px 0 14px
+.lang {
+    background: #141414;
+    color: #d4af37;
+    border: 1px solid #6e5723;
+    border-radius: 7px;
+    padding: 4px 10px;
+    font-weight: 600;
+    font-size: 11px;
+    cursor: pointer;
 }
 
-.tabs{
-    display:flex;
-    gap:8px;
-    margin-bottom:12px
+.logo {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    display: block;
 }
 
-.tab{
-    flex:1;
-    min-width:0;
-    padding:13px 4px;
-    border-radius:13px;
-    border:2px solid #ffd700;
-    background:#0f172a;
-    color:#ffd700;
-    font-weight:bold;
-    font-size:15px;
-    cursor:pointer
+h1 {
+    text-align: center;
+    color: #d4af37;
+    font-size: 15px;
+    font-weight: bold;
+    margin: 1px 0 4px;
+    line-height: 1.25;
 }
 
-.tab.active{
-    background:#ffd700;
-    color:#263044
+.tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 5px;
 }
 
-.details{
-    background:linear-gradient(145deg,#172554,#0f1d43);
-    border:2px solid #e6c84c;
-    border-radius:15px;
-    padding:8px 12px;
-    min-height:100px
+.tab {
+    flex: 1;
+    min-width: 0;
+    padding: 6px 6px;
+    border-radius: 8px;
+    border: 1px solid #333333;
+    background: #141414;
+    color: #8f8a82;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.15s ease;
 }
 
-.item{
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:12px;
-    padding:13px 2px;
-    border-bottom:1px solid #64748b
+.tab.active {
+    background: #19160e;
+    color: #e5c453;
+    font-weight: bold;
+    border-color: #9e7e34;
 }
 
-.item:last-child{
-    border-bottom:0
+.details {
+    flex: 1;
+    min-height: 0;
+    background: #121212;
+    border: 1px solid #7d6328;
+    border-radius: 10px;
+    padding: 5px 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
 }
 
-.label{
-    color:#e2e8f0;
-    font-size:14px;
-    font-weight:bold
+.item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 2px;
+    border-bottom: 1px solid #262626;
+    flex: 1;
+    min-height: 0;
 }
 
-.value{
-    color:#ffd84d;
-    font-size:16px;
-    font-weight:bold;
-    text-align:left;
-    direction:ltr;
-    overflow-wrap:anywhere
+.item:last-child {
+    border-bottom: 0;
 }
 
-.empty{
-    text-align:center;
-    color:#cbd5e1;
-    padding:35px 10px;
-    line-height:1.9
+.label {
+    color: #9c9589;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
 }
 
-.back{
-    display:block;
-    width:100%;
-    margin-top:14px;
-    padding:12px;
-    border:0;
-    border-radius:8px;
-    background:#ffd700;
-    color:#172033;
-    font-size:15px;
-    font-weight:bold;
-    text-decoration:none;
-    text-align:center
+.value {
+    color: #f3efe6;
+    font-size: 12.5px;
+    font-weight: bold;
+    text-align: left;
+    direction: ltr;
+    white-space: nowrap;
 }
 
-.footer{
-    text-align:center;
-    color:#ffd700;
-    font-size:11px;
-    margin-top:12px
+.item.net-row .label {
+    color: #6ee7b7;
+}
+
+.item.net-row .value {
+    color: #4ade80;
+}
+
+.item.annual-row .label {
+    color: #e5c453;
+}
+
+.item.annual-row .value {
+    color: #fde047;
+}
+
+.empty {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: #9c9589;
+    font-size: 13px;
+    padding: 16px 10px;
+    line-height: 1.7;
+}
+
+.back {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: 8px;
+    border: 1px solid #ebd07a;
+    border-radius: 8px;
+    background: linear-gradient(180deg, #dfb84c 0%, #a88226 100%);
+    color: #111111;
+    font-size: 13px;
+    font-weight: bold;
+    text-decoration: none;
+    text-align: center;
+    line-height: 1.25;
+}
+
+.footer {
+    text-align: center;
+    color: #8f8a82;
+    font-size: 10.5px;
+    line-height: 1.2;
+    margin-top: 4px;
 }
 </style>
 </head>
@@ -150,8 +211,8 @@ h1{
 <div class="container">
 
     <div class="header">
-        <img src="logo.png" class="logo" alt="شعار الجروب">
         <button class="lang" id="langBtn" onclick="toggleLanguage()">English</button>
+        <img src="logo.png" class="logo" alt="شعار الجروب">
     </div>
 
     <h1 id="pageTitle">العمليات المحفوظة</h1>
@@ -167,8 +228,8 @@ h1{
         العودة إلى الحاسبة الرئيسية
     </a>
 
-    <div class="footer">
-        Developed by Tarek Metwally
+    <div class="footer" id="footerCredit">
+        أ/ طارق متولي
     </div>
 
 </div>
@@ -180,156 +241,165 @@ let isAr = true;
 let selected = 0;
 
 const labels = {
-    nominal:['القيمة الاسمية','Nominal Value'],
-    rate:['سعر العائد','Yield Rate'],
-    days:['المدة','Duration'],
-    market:['السوق','Market'],
-    price:['قيمة الشراء','Purchase Value'],
-    discount:['خصم الشراء المسترد','Purchase Discount Returned'],
-    tax:['الضريبة (20%)','Tax (20%)'],
-    net:['الربح الصافي','Net Profit'],
-    maturity:['المبلغ المسترد نهاية المدة','Amount at Maturity'],
-    annual:['نسبة العائد السنوي','Annual Yield']
+    nominal: ['القيمة الاسمية', 'Nominal Value'],
+    rate: ['سعر العائد', 'Yield Rate'],
+    days: ['المدة', 'Duration'],
+    market: ['السوق', 'Market'],
+    price: ['قيمة الشراء', 'Purchase Value'],
+    discount: ['خصم الشراء المسترد', 'Purchase Discount Returned'],
+    tax: ['الضريبة (20%)', 'Tax (20%)'],
+    net: ['الربح الصافي', 'Net Profit'],
+    maturity: ['المبلغ المسترد نهاية المدة', 'Amount at Maturity'],
+    annual: ['نسبة العائد السنوي', 'Annual Yield']
 };
 
-function readOperations(){
-    try{
-        const data=JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]');
-        return Array.isArray(data)?data.slice(0,2):[];
-    }catch(e){
+function readOperations() {
+    try {
+        const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(data) ? data.slice(0, 2) : [];
+    } catch (e) {
         return [];
     }
 }
 
-function numberText(value){
-    if(value===undefined||value===null||value==='')return '—';
+function numberText(value, decimals = 2) {
+    if (value === undefined || value === null || value === '') return '—';
 
-    if(typeof value==='number'){
-        return value.toLocaleString('en-US',{
-            minimumFractionDigits:2,
-            maximumFractionDigits:2
+    if (typeof value === 'number') {
+        return value.toLocaleString('en-US', {
+            minimumFractionDigits: decimals,
+            maximumFractionDigits: decimals
         });
     }
 
     return String(value);
 }
 
-function getValue(op,key){
-    const aliases={
-        nominal:['nominal','P'],
-        rate:['rate','R'],
-        days:['days','duration','D'],
-        market:['market','marketName'],
-        price:['price','purchasePrice'],
-        discount:['discount','profit','grossProfit'],
-        tax:['tax'],
-        net:['netProfit','net'],
-        maturity:['finalAmount','maturity','total'],
-        annual:['annualYield','yield']
+function getValue(op, key) {
+    const aliases = {
+        nominal: ['nominal', 'P'],
+        rate: ['rate', 'R'],
+        days: ['days', 'duration', 'D'],
+        market: ['market', 'marketName'],
+        price: ['price', 'purchasePrice'],
+        discount: ['discount', 'profit', 'grossProfit'],
+        tax: ['tax'],
+        net: ['netProfit', 'net'],
+        maturity: ['finalAmount', 'maturity', 'total'],
+        annual: ['annualYield', 'yield']
     };
 
-    for(const k of aliases[key]){
-        if(op[k]!==undefined&&op[k]!==null)return op[k];
+    for (const k of aliases[key]) {
+        if (op[k] !== undefined && op[k] !== null) return op[k];
     }
 
     return null;
 }
 
-function render(){
-    const operations=readOperations();
-    const details=document.getElementById('details');
+function render() {
+    const operations = readOperations();
+    const details = document.getElementById('details');
 
-    document.getElementById('tab1').classList.toggle('active',selected===0);
-    document.getElementById('tab2').classList.toggle('active',selected===1);
+    document.getElementById('tab1').classList.toggle('active', selected === 0);
+    document.getElementById('tab2').classList.toggle('active', selected === 1);
 
-    const op=operations[selected];
+    const op = operations[selected];
 
-    if(!op){
-        details.innerHTML=`<div class="empty">${
+    if (!op) {
+        details.innerHTML = `<div class="empty">${
             isAr
-            ?'لا توجد عملية محفوظة في هذا الموضع بعد'
-            :'No saved operation in this position yet'
+            ? 'لا توجد عملية محفوظة في هذا الموضع بعد'
+            : 'No saved operation in this position yet'
         }</div>`;
         return;
     }
 
-    const keys=[
-        'nominal','rate','days','market','price',
-        'discount','tax','net','maturity','annual'
+    const keys = [
+        'nominal', 'rate', 'days', 'market', 'price',
+        'discount', 'tax', 'net', 'maturity', 'annual'
     ];
 
-    details.innerHTML=keys.map(key=>{
-        let value=getValue(op,key);
-        let display=numberText(value);
+    details.innerHTML = keys.map(key => {
+        let value = getValue(op, key);
+        let display = numberText(value, key === 'annual' ? 3 : 2);
 
-        if(key==='rate'||key==='annual'){
-            if(value!==null)display=numberText(value)+'%';
-        }
-
-        if(key==='days'&&value!==null){
-            display=value+(isAr?' يوم':' Days');
-        }
-
-        if(key==='market'&&value!==null){
-            if(value==='primary'){
-                display=isAr?'السوق الأولي':'Primary Market';
-            }
-
-            if(value==='secondary'){
-                display=isAr?'السوق الثانوي':'Secondary Market';
+        if (key === 'rate' || key === 'annual') {
+            if (value !== null) {
+                display = numberText(value, key === 'annual' ? 3 : 2) + '%';
             }
         }
 
-        return `<div class="item">
-            <span class="label">${labels[key][isAr?0:1]}</span>
+        if (key === 'days' && value !== null) {
+            display = value + (isAr ? ' يوم' : ' Days');
+        }
+
+        if (key === 'market' && value !== null) {
+            if (value === 'primary') {
+                display = isAr ? 'السوق الأولي' : 'Primary Market';
+            }
+
+            if (value === 'secondary') {
+                display = isAr ? 'السوق الثانوي' : 'Secondary Market';
+            }
+        }
+
+        const extraClass = key === 'net' ? ' net-row' : (key === 'annual' ? ' annual-row' : '');
+
+        return `<div class="item${extraClass}">
+            <span class="label">${labels[key][isAr ? 0 : 1]}</span>
             <span class="value">${display}</span>
         </div>`;
     }).join('');
 }
 
-function showOperation(index){
-    selected=index;
+function showOperation(index) {
+    selected = index;
     render();
 }
 
-function toggleLanguage(){
-    isAr=!isAr;
+function toggleLanguage() {
+    isAr = !isAr;
 
     localStorage.setItem(
         'treasuryLanguage',
-        isAr?'ar':'en'
+        isAr ? 'ar' : 'en'
     );
 
     applyLanguage();
 }
 
-function applyLanguage(){
-    document.documentElement.lang=isAr?'ar':'en';
-    document.documentElement.dir=isAr?'rtl':'ltr';
+function applyLanguage() {
+    document.documentElement.lang = isAr ? 'ar' : 'en';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
 
-    document.getElementById('langBtn').textContent=
-        isAr?'English':'العربية';
+    document.getElementById('langBtn').textContent =
+        isAr ? 'English' : 'العربية';
 
-    document.getElementById('pageTitle').textContent=
-        isAr?'العمليات المحفوظة':'Saved Operations';
+    document.getElementById('pageTitle').textContent =
+        isAr ? 'العمليات المحفوظة' : 'Saved Operations';
 
-    document.getElementById('tab1').textContent=
-        isAr?'العملية الأولى':'Operation One';
+    document.getElementById('tab1').textContent =
+        isAr ? 'العملية الأولى' : 'Operation One';
 
-    document.getElementById('tab2').textContent=
-        isAr?'العملية الثانية':'Operation Two';
+    document.getElementById('tab2').textContent =
+        isAr ? 'العملية الثانية' : 'Operation Two';
 
-    document.getElementById('backBtn').textContent=
+    document.getElementById('backBtn').textContent =
         isAr
-        ?'العودة إلى الحاسبة الرئيسية'
-        :'Back to Main Calculator';
+        ? 'العودة إلى الحاسبة الرئيسية'
+        : 'Back to Main Calculator';
+
+    document.getElementById('footerCredit').textContent =
+        isAr
+        ? 'أ/ طارق متولي'
+        : 'By Tarek Metwally';
 
     render();
 }
 
-function loadLanguage(){
-    const saved=localStorage.getItem('treasuryLanguage');
-    isAr=saved!=='en';
+function loadLanguage() {
+    const saved = localStorage.getItem('treasuryLanguage');
+    isAr = saved !== 'en';
     applyLanguage();
 }
 
@@ -338,4 +408,3 @@ loadLanguage();
 
 </body>
 </html>
-

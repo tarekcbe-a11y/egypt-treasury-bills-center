@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#d4af37">
-
     <title>سياسة الخصوصية - جروب عملاء البنوك المصرية</title>
 
     <style>
@@ -26,10 +25,13 @@
             background: #070707;
             color: #f3efe6;
             font-family: system-ui, -apple-system, sans-serif;
-            padding: 6px 8px;
-            padding-top: max(6px, env(safe-area-inset-top));
-            padding-bottom: max(6px, env(safe-area-inset-bottom));
+            padding:
+                max(6px, env(safe-area-inset-top))
+                max(8px, env(safe-area-inset-right))
+                max(6px, env(safe-area-inset-bottom))
+                max(8px, env(safe-area-inset-left));
             user-select: none;
+            touch-action: manipulation;
         }
 
         .container {
@@ -169,213 +171,114 @@
 </head>
 
 <body>
-
 <div class="container">
-
     <div class="top-row">
         <button class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
         <img src="logo.png" class="logo" alt="Logo">
     </div>
 
-    <div class="sub-title" id="subTitle">
-        جروب عملاء البنوك المصرية
-    </div>
+    <div class="sub-title" id="subTitle"></div>
+    <div class="title" id="pageTitle"></div>
+    <div class="group-name" id="groupName"></div>
+    <div class="content-scroll" id="policySections"></div>
 
-    <div class="title" id="pageTitle">
-        سياسة الخصوصية
-    </div>
-
-    <div class="group-name" id="groupName">
-        مؤشرات وحاسبة أذون الخزانة المصرية
-    </div>
-
-    <div class="content-scroll">
-
-        <div class="section">
-            <h3 id="heading1">1. البيانات الشخصية</h3>
-            <p id="text1">
-                لا تطلب الحاسبة من المستخدم إنشاء حساب أو تسجيل الدخول،
-                ولا تطلب إدخال الاسم أو رقم الهاتف أو البريد الإلكتروني
-                أو أي بيانات شخصية لاستخدام العمليات الحسابية.
-            </p>
-        </div>
-
-        <div class="section">
-            <h3 id="heading2">2. العمليات الحسابية والحفظ المحلي</h3>
-            <p id="text2">
-                تتيح الحاسبة حفظ آخر عمليتين حسابيتين ليستطيع المستخدم
-                الرجوع إليهما من صفحة العمليات المحفوظة. كما تحتفظ
-                ببيانات آخر عملية حسابية لاستخدامها في صفحة المساعد الذكي
-                وعرض شرح تفصيلي لها. تُحفظ هذه البيانات محليًا على جهاز
-                المستخدم من خلال مساحة التخزين المحلية للمتصفح، ولا
-                تُرسل إلى خادم خارجي بغرض حفظها. وقد يؤدي مسح بيانات
-                المتصفح أو بيانات الموقع أو تغيير الجهاز إلى فقدانها.
-            </p>
-        </div>
-
-        <div class="section">
-            <h3 id="heading3">3. الإعلانات</h3>
-            <p id="text3">
-                الحاسبة لا تعرض إعلانات، ولا تتضمن النسخة الحالية
-                خدمات إعلانية أو أكوادًا لعرض الإعلانات.
-            </p>
-        </div>
-
-        <div class="section">
-            <h3 id="heading4">4. حماية المعلومات وعدم إرسال البيانات</h3>
-            <p id="text4">
-                لا تجمع الحاسبة مدخلات المستخدم الحسابية أو نتائج
-                العمليات أو البيانات المحفوظة بغرض إرسالها إلى جهة
-                خارجية. وتظل بيانات الحاسبة والعمليات المحفوظة
-                وبيانات المساعد الذكي في مساحة التخزين المحلية
-                على جهاز المستخدم. ولا يتضمن كود الحاسبة إرسال
-                هذه البيانات إلى Google Sheets أو إلى خدمة خارجية
-                بغرض التخزين أو المعالجة.
-            </p>
-        </div>
-
-        <div class="section">
-            <h3 id="heading5">5. الاتصال الخارجي وصفحة المؤشرات</h3>
-            <p id="text5">
-                تتصل صفحة مؤشرات أذون الخزانة بجداول Google Sheets
-                المنشورة للعامة، وذلك لقراءة بيانات السوق ونتائج
-                العطاءات وعرضها للمستخدم فقط. ولا ترسل الصفحة
-                مدخلات الحاسبة أو نتائجها أو العمليات المحفوظة
-                أو بيانات المساعد الذكي إلى هذه الجداول.
-                وكأي اتصال بخدمة خارجية، قد تتلقى الخدمة بيانات
-                تقنية اعتيادية مرتبطة بطلب الاتصال، مثل عنوان
-                بروتوكول الإنترنت (IP) ومعلومات المتصفح.
-            </p>
-        </div>
-
-        <div class="section">
-            <h3 id="heading6">6. طبيعة النتائج وإخلاء المسؤولية</h3>
-            <p id="text6">
-                النتائج التي تقدمها الحاسبة استرشادية وتعتمد على
-                البيانات التي يدخلها المستخدم والمعادلات الحسابية
-                المستخدمة. ولا تمثل توصية استثمارية أو ضمانًا
-                لتحقيق عائد معين. ويجب مراجعة شروط البنك والجهات
-                الرسمية قبل اتخاذ أي قرار مالي.
-            </p>
-        </div>
-
-        <div class="section">
-            <h3 id="heading7">7. تحديث سياسة الخصوصية والتواصل</h3>
-            <p id="text7">
-                قد يتم تحديث هذه السياسة عند إجراء تغييرات على
-                الحاسبة أو طريقة عملها. ويُنصح بمراجعة هذه الصفحة
-                للاطلاع على أي تحديثات. ويمكن التواصل مع إدارة
-                جروب عملاء البنوك المصرية عبر قنوات الجروب الرسمية.
-            </p>
-        </div>
-
-    </div>
-
-    <a href="index.html" class="back-btn" id="backBtn">
-        العودة إلى الحاسبة الرئيسية
-    </a>
-
-    <div class="footer" id="footerCredit">
-        أ/ طارق متولي
-    </div>
-
+    <a href="index.html" class="back-btn" id="backBtn"></a>
+    <div class="footer" id="footerCredit"></div>
 </div>
 
 <script>
-    const LANGUAGE_KEY = 'treasuryLanguage';
-    let isAr = true;
+const LANGUAGE_KEY = 'treasuryLanguage';
+const $ = id => document.getElementById(id);
 
-    const $ = id => document.getElementById(id);
+let isAr = true;
 
-    function applyLanguage() {
-        document.documentElement.lang = isAr ? 'ar' : 'en';
-        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+const UI_TEXT = {
+    langBtn: ['English', 'العربية'],
+    subTitle: ['جروب عملاء البنوك المصرية', 'Egyptian Bank Clients Group'],
+    pageTitle: ['سياسة الخصوصية', 'Privacy Policy'],
+    groupName: ['مؤشرات وحاسبة أذون الخزانة المصرية', 'Egyptian Treasury Bills Indicators & Calculator'],
+    backBtn: ['العودة إلى الحاسبة الرئيسية', 'Back to Main Calculator'],
+    footerCredit: ['أ/ طارق متولي', 'By Tarek Metwally']
+};
 
-        $('langBtn').innerText = isAr ? 'English' : 'العربية';
+const SECTIONS = [
+    [
+        '1. البيانات الشخصية',
+        '1. Personal Information',
+        'لا تطلب الحاسبة من المستخدم إنشاء حساب أو تسجيل الدخول، ولا تطلب إدخال الاسم أو رقم الهاتف أو البريد الإلكتروني أو أي بيانات شخصية لاستخدام العمليات الحسابية.',
+        'The calculator does not require users to create an account or sign in. It does not ask for a name, phone number, email address, or other personal information to perform calculations.'
+    ],
+    [
+        '2. العمليات الحسابية والحفظ المحلي',
+        '2. Calculations and Local Storage',
+        'تتيح الحاسبة حفظ آخر عمليتين حسابيتين ليستطيع المستخدم الرجوع إليهما من صفحة العمليات المحفوظة. كما تحتفظ ببيانات آخر عملية حسابية لاستخدامها في صفحة المساعد الذكي وعرض شرح تفصيلي لها. تُحفظ هذه البيانات محليًا على جهاز المستخدم من خلال مساحة التخزين المحلية للمتصفح، ولا تُرسل إلى خادم خارجي بغرض حفظها. وقد يؤدي مسح بيانات المتصفح أو بيانات الموقع أو تغيير الجهاز إلى فقدانها.',
+        'The calculator allows users to save their two most recent calculations and access them through the Saved Operations page. It also stores the latest calculation data for the Smart Assistant page to display an explanation. This information is stored locally on the user’s device through the browser’s local storage and is not sent to an external server for storage. Clearing browser or site data, or changing devices, may result in losing this information.'
+    ],
+    [
+        '3. الإعلانات',
+        '3. Advertisements',
+        'الحاسبة لا تعرض إعلانات، ولا تتضمن النسخة الحالية خدمات إعلانية أو أكوادًا لعرض الإعلانات.',
+        'The calculator does not display advertisements. The current version does not include advertising services or advertising display code.'
+    ],
+    [
+        '4. حماية المعلومات وعدم إرسال البيانات',
+        '4. Information Protection and No Data Transmission',
+        'لا تجمع الحاسبة مدخلات المستخدم الحسابية أو نتائج العمليات أو البيانات المحفوظة بغرض إرسالها إلى جهة خارجية. وتظل بيانات الحاسبة والعمليات المحفوظة وبيانات المساعد الذكي في مساحة التخزين المحلية على جهاز المستخدم. ولا يتضمن كود الحاسبة إرسال هذه البيانات إلى Google Sheets أو إلى خدمة خارجية بغرض التخزين أو المعالجة.',
+        'The calculator does not collect users’ calculation inputs, results, or saved operation data for transmission to an external party. Calculator data, saved operations, and Smart Assistant data remain in local storage on the user’s device. The calculator code does not send this information to Google Sheets or another external service for storage or processing.'
+    ],
+    [
+        '5. الاتصال الخارجي وصفحة المؤشرات',
+        '5. External Connection and Indicators Page',
+        'تتصل صفحة مؤشرات أذون الخزانة بجداول Google Sheets المنشورة للعامة، وذلك لقراءة بيانات السوق ونتائج العطاءات وعرضها للمستخدم فقط. ولا ترسل الصفحة مدخلات الحاسبة أو نتائجها أو العمليات المحفوظة أو بيانات المساعد الذكي إلى هذه الجداول. وكأي اتصال بخدمة خارجية، قد تتلقى الخدمة بيانات تقنية اعتيادية مرتبطة بطلب الاتصال، مثل عنوان بروتوكول الإنترنت (IP) ومعلومات المتصفح.',
+        'The Treasury Bills Indicators page connects to publicly published Google Sheets to retrieve and display market data and auction results only. It does not send calculator inputs, results, saved operations, or Smart Assistant data to these sheets. As with any connection to an external service, the service may receive routine technical information associated with the request, such as the Internet Protocol (IP) address and browser information.'
+    ],
+    [
+        '6. طبيعة النتائج وإخلاء المسؤولية',
+        '6. Results and Disclaimer',
+        'النتائج التي تقدمها الحاسبة استرشادية وتعتمد على البيانات التي يدخلها المستخدم والمعادلات الحسابية المستخدمة. ولا تمثل توصية استثمارية أو ضمانًا لتحقيق عائد معين. ويجب مراجعة شروط البنك والجهات الرسمية قبل اتخاذ أي قرار مالي.',
+        'The calculator provides indicative results based on user inputs and the calculation formulas used. These results are not investment advice or a guarantee of any particular return. Users should review the bank terms and official information before making financial decisions.'
+    ],
+    [
+        '7. تحديث سياسة الخصوصية والتواصل',
+        '7. Policy Updates and Contact',
+        'قد يتم تحديث هذه السياسة عند إجراء تغييرات على الحاسبة أو طريقة عملها. ويُنصح بمراجعة هذه الصفحة للاطلاع على أي تحديثات. ويمكن التواصل مع إدارة جروب عملاء البنوك المصرية عبر قنوات الجروب الرسمية.',
+        'This policy may be updated when changes are made to the calculator or how it works. Users are encouraged to review this page for updates. The Egyptian Bank Clients Group administration can be contacted through the group’s official channels.'
+    ]
+];
 
-        $('subTitle').innerText = isAr
-            ? 'جروب عملاء البنوك المصرية'
-            : 'Egyptian Bank Clients Group';
+function applyLanguage() {
+    const idx = isAr ? 0 : 1;
+    document.documentElement.lang = isAr ? 'ar' : 'en';
+    document.documentElement.dir = isAr ? 'rtl' : 'ltr';
 
-        $('pageTitle').innerText = isAr
-            ? 'سياسة الخصوصية'
-            : 'Privacy Policy';
+    Object.entries(UI_TEXT).forEach(([id, texts]) => {
+        if ($(id)) $(id).innerText = texts[idx];
+    });
 
-        $('groupName').innerText = isAr
-            ? 'مؤشرات وحاسبة أذون الخزانة المصرية'
-            : 'Egyptian Treasury Bills Indicators & Calculator';
+    $('policySections').innerHTML = SECTIONS.map(item => `
+        <div class="section">
+            <h3>${item[isAr ? 0 : 1]}</h3>
+            <p>${item[isAr ? 2 : 3]}</p>
+        </div>
+    `).join('');
+}
 
-        const translations = [
-            [
-                '1. البيانات الشخصية',
-                '1. Personal Information',
-                'لا تطلب الحاسبة من المستخدم إنشاء حساب أو تسجيل الدخول، ولا تطلب إدخال الاسم أو رقم الهاتف أو البريد الإلكتروني أو أي بيانات شخصية لاستخدام العمليات الحسابية.',
-                'The calculator does not require users to create an account or sign in. It does not ask for a name, phone number, email address, or other personal information to perform calculations.'
-            ],
-            [
-                '2. العمليات الحسابية والحفظ المحلي',
-                '2. Calculations and Local Storage',
-                'تتيح الحاسبة حفظ آخر عمليتين حسابيتين ليستطيع المستخدم الرجوع إليهما من صفحة العمليات المحفوظة. كما تحتفظ ببيانات آخر عملية حسابية لاستخدامها في صفحة المساعد الذكي وعرض شرح تفصيلي لها. تُحفظ هذه البيانات محليًا على جهاز المستخدم من خلال مساحة التخزين المحلية للمتصفح، ولا تُرسل إلى خادم خارجي بغرض حفظها. وقد يؤدي مسح بيانات المتصفح أو بيانات الموقع أو تغيير الجهاز إلى فقدانها.',
-                'The calculator allows users to save their two most recent calculations and access them through the Saved Operations page. It also stores the latest calculation data for the Smart Assistant page to display an explanation. This information is stored locally on the user’s device through the browser’s local storage and is not sent to an external server for storage. Clearing browser or site data, or changing devices, may result in losing this information.'
-            ],
-            [
-                '3. الإعلانات',
-                '3. Advertisements',
-                'الحاسبة لا تعرض إعلانات، ولا تتضمن النسخة الحالية خدمات إعلانية أو أكوادًا لعرض الإعلانات.',
-                'The calculator does not display advertisements. The current version does not include advertising services or advertising display code.'
-            ],
-            [
-                '4. حماية المعلومات وعدم إرسال البيانات',
-                '4. Information Protection and No Data Transmission',
-                'لا تجمع الحاسبة مدخلات المستخدم الحسابية أو نتائج العمليات أو البيانات المحفوظة بغرض إرسالها إلى جهة خارجية. وتظل بيانات الحاسبة والعمليات المحفوظة وبيانات المساعد الذكي في مساحة التخزين المحلية على جهاز المستخدم. ولا يتضمن كود الحاسبة إرسال هذه البيانات إلى Google Sheets أو إلى خدمة خارجية بغرض التخزين أو المعالجة.',
-                'The calculator does not collect users’ calculation inputs, results, or saved operation data for transmission to an external party. Calculator data, saved operations, and Smart Assistant data remain in local storage on the user’s device. The calculator code does not send this information to Google Sheets or another external service for storage or processing.'
-            ],
-            [
-                '5. الاتصال الخارجي وصفحة المؤشرات',
-                '5. External Connection and Indicators Page',
-                'تتصل صفحة مؤشرات أذون الخزانة بجداول Google Sheets المنشورة للعامة، وذلك لقراءة بيانات السوق ونتائج العطاءات وعرضها للمستخدم فقط. ولا ترسل الصفحة مدخلات الحاسبة أو نتائجها أو العمليات المحفوظة أو بيانات المساعد الذكي إلى هذه الجداول. وكأي اتصال بخدمة خارجية، قد تتلقى الخدمة بيانات تقنية اعتيادية مرتبطة بطلب الاتصال، مثل عنوان بروتوكول الإنترنت (IP) ومعلومات المتصفح.',
-                'The Treasury Bills Indicators page connects to publicly published Google Sheets to retrieve and display market data and auction results only. It does not send calculator inputs, results, saved operations, or Smart Assistant data to these sheets. As with any connection to an external service, the service may receive routine technical information associated with the request, such as the Internet Protocol (IP) address and browser information.'
-            ],
-            [
-                '6. طبيعة النتائج وإخلاء المسؤولية',
-                '6. Results and Disclaimer',
-                'النتائج التي تقدمها الحاسبة استرشادية وتعتمد على البيانات التي يدخلها المستخدم والمعادلات الحسابية المستخدمة. ولا تمثل توصية استثمارية أو ضمانًا لتحقيق عائد معين. ويجب مراجعة شروط البنك والجهات الرسمية قبل اتخاذ أي قرار مالي.',
-                'The calculator provides indicative results based on user inputs and the calculation formulas used. These results are not investment advice or a guarantee of any particular return. Users should review the bank terms and official information before making financial decisions.'
-            ],
-            [
-                '7. تحديث سياسة الخصوصية والتواصل',
-                '7. Policy Updates and Contact',
-                'قد يتم تحديث هذه السياسة عند إجراء تغييرات على الحاسبة أو طريقة عملها. ويُنصح بمراجعة هذه الصفحة للاطلاع على أي تحديثات. ويمكن التواصل مع إدارة جروب عملاء البنوك المصرية عبر قنوات الجروب الرسمية.',
-                'This policy may be updated when changes are made to the calculator or how it works. Users are encouraged to review this page for updates. The Egyptian Bank Clients Group administration can be contacted through the group’s official channels.'
-            ]
-        ];
-
-        translations.forEach((item, index) => {
-            $('heading' + (index + 1)).innerText = isAr ? item[0] : item[1];
-            $('text' + (index + 1)).innerText = isAr ? item[2] : item[3];
-        });
-
-        $('backBtn').innerText = isAr
-            ? 'العودة إلى الحاسبة الرئيسية'
-            : 'Back to Main Calculator';
-
-        $('footerCredit').innerText = isAr
-            ? 'أ/ طارق متولي'
-            : 'By Tarek Metwally';
-    }
-
-    function toggleLang() {
-        isAr = !isAr;
+function toggleLang() {
+    isAr = !isAr;
+    try {
         localStorage.setItem(LANGUAGE_KEY, isAr ? 'ar' : 'en');
-        applyLanguage();
+    } catch (_) {}
+    applyLanguage();
+}
+
+window.addEventListener('DOMContentLoaded', () => {
+    try {
+        isAr = localStorage.getItem(LANGUAGE_KEY) !== 'en';
+    } catch (_) {
+        isAr = true;
     }
-
-    (function loadLanguage() {
-        const saved = localStorage.getItem(LANGUAGE_KEY);
-        isAr = saved !== 'en';
-        applyLanguage();
-    })();
+    applyLanguage();
+});
 </script>
-
 </body>
 </html>

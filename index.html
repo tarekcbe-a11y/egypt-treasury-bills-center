@@ -28,21 +28,21 @@ body {
     color: #f3efe6;
     font-family: system-ui, -apple-system, sans-serif;
     padding:
-        max(5px, env(safe-area-inset-top))
-        max(8px, env(safe-area-inset-right))
-        max(5px, env(safe-area-inset-bottom))
-        max(8px, env(safe-area-inset-left));
+        max(6px, env(safe-area-inset-top))
+        max(6px, env(safe-area-inset-right))
+        max(6px, env(safe-area-inset-bottom))
+        max(6px, env(safe-area-inset-left));
     user-select: none;
     touch-action: manipulation;
 }
 
 .container {
     width: 100%;
-    max-width: 420px;
+    max-width: 560px;
     height: 100%;
-    margin: auto;
+    margin: 0 auto;
     background: #0c0c0c;
-    padding: 8px 12px;
+    padding: 10px 14px;
     border-radius: 16px;
     border: 1px solid #8c6f2e;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
@@ -56,23 +56,23 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 1px;
+    margin-bottom: 2px;
 }
 
 .lang-btn {
     background: #141414;
     color: #d4af37;
     border: 1px solid #6e5723;
-    padding: 4px 10px;
-    border-radius: 7px;
+    padding: 5px 12px;
+    border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
-    font-size: 11px;
+    font-size: 12px;
 }
 
 img {
-    width: 34px;
-    height: 34px;
+    width: 38px;
+    height: 38px;
     object-fit: contain;
     display: block;
 }
@@ -80,47 +80,47 @@ img {
 .main-title {
     text-align: center;
     color: #d4af37;
-    font-size: 15px;
+    font-size: 17px;
     font-weight: bold;
     margin-bottom: 1px;
-    line-height: 1.2;
+    line-height: 1.25;
     white-space: nowrap;
 }
 
 .sub-title {
     text-align: center;
     color: #d6c38d;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 600;
     margin-bottom: 1px;
-    line-height: 1.2;
+    line-height: 1.25;
     white-space: nowrap;
 }
 
 .title {
     text-align: center;
     color: #a89f91;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
     font-weight: 600;
-    font-size: 10.5px;
-    line-height: 1.15;
+    font-size: 11.5px;
+    line-height: 1.2;
     white-space: nowrap;
 }
 
 .market-btns {
     display: flex;
     gap: 8px;
-    margin-bottom: 3px;
+    margin-bottom: 4px;
 }
 
 .market-btn {
     flex: 1;
-    padding: 5px 6px;
+    padding: 6px 8px;
     border-radius: 8px;
     border: 1px solid #333333;
     background: #141414;
     color: #8f8a82;
-    font-size: 11.5px;
+    font-size: 12.5px;
     cursor: pointer;
     transition: all 0.15s ease;
 }
@@ -133,20 +133,20 @@ img {
 }
 
 .field {
-    margin-bottom: 2px;
+    margin-bottom: 3px;
 }
 
 .field label {
     display: block;
-    font-size: 10px;
+    font-size: 11px;
     color: #9c9589;
-    margin-bottom: 1.5px;
-    line-height: 1.15;
+    margin-bottom: 2px;
+    line-height: 1.2;
 }
 
 input, select {
     width: 100%;
-    padding: 5px 10px;
+    padding: 6px 10px;
     margin: 0;
     border-radius: 8px;
     background: #151515;
@@ -154,8 +154,8 @@ input, select {
     border: 1px solid #363636;
     text-align: right;
     cursor: pointer;
-    font-size: 14.5px;
-    line-height: 1.2;
+    font-size: 15.5px;
+    line-height: 1.25;
 }
 
 input:focus, select:focus {
@@ -165,28 +165,28 @@ input:focus, select:focus {
 
 .calc-btn {
     width: 100%;
-    padding: 7px;
-    margin: 3px 0;
+    padding: 8px;
+    margin: 4px 0;
     background: linear-gradient(180deg, #dfb84c 0%, #a88226 100%);
     color: #111111;
     border: 1px solid #ebd07a;
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
-    font-size: 13.5px;
-    line-height: 1.2;
+    font-size: 14.5px;
+    line-height: 1.25;
 }
 
 .results {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4px;
-    margin-top: 1px;
+    gap: 5px;
+    margin-top: 2px;
 }
 
 .card {
     background: #141414;
-    padding: 5px 8px;
+    padding: 6px 8px;
     border-radius: 9px;
     border: 1px solid #303030;
     text-align: center;
@@ -194,17 +194,17 @@ input:focus, select:focus {
 
 .card span {
     display: block;
-    font-size: 10px;
-    margin-bottom: 1.5px;
+    font-size: 11px;
+    margin-bottom: 2px;
     color: #9c9589;
-    line-height: 1.15;
+    line-height: 1.2;
 }
 
 .card h4 {
     margin: 0;
     color: #f3efe6;
-    font-size: 14.5px;
-    line-height: 1.2;
+    font-size: 15.5px;
+    line-height: 1.25;
     word-break: break-all;
 }
 
@@ -219,16 +219,16 @@ input:focus, select:focus {
 .total-box {
     border: 1px solid #7d6328;
     background: #121212;
-    padding: 5px 8px;
+    padding: 6px 10px;
     border-radius: 10px;
     text-align: center;
-    margin-top: 3px;
+    margin-top: 4px;
 }
 
 .total-title {
     display: block;
-    font-size: 10.5px;
-    line-height: 1.15;
+    font-size: 11.5px;
+    line-height: 1.2;
     color: #a8a298;
     margin: 0;
 }
@@ -237,8 +237,8 @@ input:focus, select:focus {
     display: block;
     margin: 2px 0;
     color: #ffffff;
-    font-size: 18px;
-    line-height: 1.15;
+    font-size: 20px;
+    line-height: 1.2;
     font-weight: bold;
     word-break: break-word;
 }
@@ -246,27 +246,27 @@ input:focus, select:focus {
 .total-divider {
     height: 1px;
     background: #2b261b;
-    margin: 2px 0;
+    margin: 3px 0;
     border: 0;
 }
 
 .annual-yield {
     display: block;
-    font-size: 11px;
-    line-height: 1.15;
+    font-size: 12px;
+    line-height: 1.2;
     margin: 0;
     color: #e5c453;
 }
 
 .annual-yield b {
-    font-size: 13.5px;
+    font-size: 14.5px;
     color: #fde047;
 }
 
 .bottom-buttons {
     display: flex;
-    gap: 5px;
-    margin-top: 3px;
+    gap: 6px;
+    margin-top: 4px;
     width: 100%;
 }
 
@@ -274,14 +274,14 @@ input:focus, select:focus {
     flex: 1 1 0;
     width: 25%;
     min-width: 0;
-    height: 32px;
-    padding: 2px 1px;
+    height: 36px;
+    padding: 3px 2px;
     border: 1px solid #333333;
     border-radius: 8px;
     font-weight: 600;
     cursor: pointer;
-    font-size: 8px;
-    line-height: 1;
+    font-size: 9.5px;
+    line-height: 1.1;
     text-align: center;
     text-decoration: none;
     display: flex;
@@ -294,18 +294,17 @@ input:focus, select:focus {
 }
 
 .bottom-action-btn svg {
-    width: 12px;
-    height: 12px;
-    flex: 0 0 12px;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
     display: block;
 }
 
 .bottom-action-btn .button-label {
     display: block;
     white-space: nowrap;
-    font-size: 8px;
-    line-height: 1;
-    letter-spacing: -0.25px;
+    font-size: 9.5px;
+    line-height: 1.1;
 }
 
 .new-btn {
@@ -322,16 +321,16 @@ input:focus, select:focus {
 
 .sell-btn {
     width: 100%;
-    height: 32px;
-    margin-top: 3px;
+    height: 36px;
+    margin-top: 4px;
     padding: 4px 8px;
     border-radius: 8px;
     background: #141414;
     color: #e5c453;
     border: 1px solid #7d6328;
     font-weight: bold;
-    font-size: 12px;
-    line-height: 1.1;
+    font-size: 13px;
+    line-height: 1.15;
     text-decoration: none;
     display: flex;
     align-items: center;
@@ -342,9 +341,9 @@ input:focus, select:focus {
 }
 
 .sell-btn svg {
-    width: 14px;
-    height: 14px;
-    flex: 0 0 14px;
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
     display: block;
 }
 
@@ -358,10 +357,10 @@ input:focus, select:focus {
     justify-content: center;
     align-items: center;
     flex-wrap: wrap;
-    gap: 12px;
-    margin-top: 2px;
-    font-size: 10px;
-    line-height: 1.15;
+    gap: 14px;
+    margin-top: 3px;
+    font-size: 11px;
+    line-height: 1.2;
 }
 
 .page-link {
@@ -388,9 +387,9 @@ input:focus, select:focus {
 
 .footer {
     text-align: center;
-    margin-top: 1px;
-    font-size: 10px;
-    line-height: 1.15;
+    margin-top: 2px;
+    font-size: 11px;
+    line-height: 1.2;
     color: #8f8a82;
 }
 </style>

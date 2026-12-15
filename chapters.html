@@ -633,6 +633,54 @@ sections: [
 "Clearing website or browser data, deleting application data, or using another device may result in losing saved operations and assistant data."
 ]
 ]
+},
+
+/* الباب التاسع */
+{
+title: [
+"الباب التاسع: بيع أذون الخزانة",
+"Chapter Nine: Selling Treasury Bills"
+],
+sections: [
+[
+"ما المقصود ببيع أذون الخزانة؟",
+"بيع أذون الخزانة هو التنازل عن أذون سبق شراؤها قبل تاريخ استحقاقها من خلال السوق الثانوي وفق شروط البنك والإجراءات المنظمة لذلك، سواء بالتنازل عن الأذون كلها أو جزء منها.",
+"ويختلف ذلك عن الاحتفاظ بالأذون حتى تاريخ الاستحقاق واسترداد قيمتها الاسمية كاملة.",
+"What Does Selling Treasury Bills Mean?",
+"Selling Treasury bills means disposing of previously purchased bills before their maturity date through the secondary market, subject to the bank's terms and applicable procedures, whether selling all of the bills or part of them.",
+"This differs from holding the bills until maturity and receiving their full face value."
+],
+[
+"متى يلجأ المستثمر إلى بيع الأذون قبل الاستحقاق؟",
+"قد يلجأ المستثمر إلى البيع قبل الاستحقاق عندما يحتاج إلى سيولة نقدية قبل موعد الاستحقاق، أو عندما يرى ملاءمة السعر والظروف المتاحة في ذلك التوقيت.",
+"وينبغي مقارنة ناتج البيع الفعلي مع خطتك المالية والمدة المتبقية للأذون قبل اتخاذ القرار.",
+"When Might an Investor Sell Before Maturity?",
+"An investor may consider selling before maturity when cash liquidity is needed earlier than the maturity date, or when the available price and market conditions suit their plan at that time.",
+"Compare the expected sale outcome with your financial plan and remaining tenor of the bills before deciding."
+],
+[
+"ما الذي يحدد نتيجة البيع؟",
+"تتوقف نتيجة البيع على سعر البيع أو معدل العائد السائد وقت البيع، والمدة المتبقية حتى الاستحقاق، بالإضافة إلى الضرائب والعمولات أو المصروفات التي قد يطبقها البنك.",
+"لذلك قد يختلف ناتج البيع عن العائد المتوقع عند الشراء أو عند الاحتفاظ بالأذون حتى الاستحقاق.",
+"What Determines the Sale Outcome?",
+"The sale outcome depends on the sale price or prevailing yield at the time of sale, the remaining days to maturity, and any taxes, commissions or bank fees that may apply.",
+"As a result, selling early may differ from the expected return at purchase or holding until maturity."
+],
+[
+"استخدام حاسبة بيع الأذون وحفظ آخر عملية",
+"تساعد صفحة بيع الأذون على تقدير ناتج العملية استرشاديًا بناءً على البيانات التي يُدخلها المستخدم والمعادلات المعتمدة في الحاسبة.",
+"وتحتفظ الصفحة ببيانات آخر عملية في صفحة بيع الأذون محليًا على جهاز المستخدم عبر مساحة التخزين المحلية للمتصفح (Local Storage) للرجوع إليها أو مسحها عند الإدخال الجديد، ولا تُرسل هذه البيانات إلى جداول Google Sheets أو خادم خارجي.",
+"Using the Sell T-Bills Calculator and Saving the Latest Operation",
+"The Sell T-Bills page helps estimate the transaction outcome on an indicative basis using the user's inputs and the calculator's formulas.",
+"The page stores the latest Sell T-Bills operation data locally on the user's device via browser Local Storage so you can return to it or clear it on a new entry, and does not send this data to Google Sheets or an external server."
+],
+[
+"تنبيه مهم",
+"النتائج المعروضة في صفحة بيع الأذون استرشادية ولا تمثل التزامًا أو عرض سعر نهائيًا من أي بنك، ويجب مراجعة البنك المختص لتأكيد إمكانية البيع والسعر الفعلي والرسوم والمعاملة الضريبية وقت التنفيذ.",
+"Important Note",
+"Results shown on the Sell T-Bills page are indicative and do not represent a commitment or final quote from any bank. Confirm sale availability, actual pricing, fees and tax treatment with your bank at execution."
+]
+]
 }
 
 ];
@@ -693,7 +741,7 @@ function toggleLang() {
 }
 
 const requested = parseInt(new URLSearchParams(window.location.search).get("chapter"), 10);
-if (Number.isInteger(requested) && requested >= 1 && requested <= 8) {
+if (Number.isInteger(requested) && requested >= 1 && requested <= 9) {
     selectedChapter = requested;
 }
 

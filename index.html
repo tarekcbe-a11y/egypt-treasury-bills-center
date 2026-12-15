@@ -28,10 +28,13 @@ body {
     color: #f3efe6;
     font-family: system-ui, -apple-system, sans-serif;
     padding:
-        max(5px, env(safe-area-inset-top))
-        max(8px, env(safe-area-inset-right))
-        max(5px, env(safe-area-inset-bottom))
-        max(8px, env(safe-area-inset-left));
+        max(14px, env(safe-area-inset-top))
+        max(10px, env(safe-area-inset-right))
+        max(14px, env(safe-area-inset-bottom))
+        max(10px, env(safe-area-inset-left));
+    display: flex;
+    align-items: center;
+    justify-content: center;
     user-select: none;
     touch-action: manipulation;
 }
@@ -39,8 +42,9 @@ body {
 .container {
     width: 100%;
     max-width: 420px;
-    height: 100%;
-    margin: auto;
+    height: auto;
+    max-height: 100%;
+    margin: 0 auto;
     background: #0c0c0c;
     padding: 8px 12px;
     border-radius: 16px;
@@ -50,6 +54,7 @@ body {
     flex-direction: column;
     justify-content: space-between;
     overflow: hidden;
+    min-height: 0;
 }
 
 .top-row {

@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#d4af37">
-<meta name="description" content="مؤشرات وحاسبة أذون الخزانة المصرية - جروب عملاء البنوك المصرية">
+<meta name="description" content="أذون الخزانة المصرية - شراء وبيع ومؤشرات أذون الخزانة - جروب عملاء البنوك المصرية">
 <link rel="manifest" href="manifest.json">
-<title>مؤشرات وحاسبة أذون الخزانة المصرية - جروب عملاء البنوك المصرية</title>
+<title>أذون الخزانة المصرية - جروب عملاء البنوك المصرية</title>
 
 <style>
 * {
@@ -28,9 +28,9 @@ body {
     color: #f3efe6;
     font-family: system-ui, -apple-system, sans-serif;
     padding:
-        max(6px, env(safe-area-inset-top))
+        max(5px, env(safe-area-inset-top))
         max(8px, env(safe-area-inset-right))
-        max(6px, env(safe-area-inset-bottom))
+        max(5px, env(safe-area-inset-bottom))
         max(8px, env(safe-area-inset-left));
     user-select: none;
     touch-action: manipulation;
@@ -42,7 +42,7 @@ body {
     height: 100%;
     margin: auto;
     background: #0c0c0c;
-    padding: 9px 12px;
+    padding: 8px 12px;
     border-radius: 16px;
     border: 1px solid #8c6f2e;
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
@@ -56,7 +56,7 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 2px;
+    margin-bottom: 1px;
 }
 
 .lang-btn {
@@ -71,45 +71,56 @@ body {
 }
 
 img {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     object-fit: contain;
     display: block;
 }
 
-.sub-title {
+.main-title {
     text-align: center;
     color: #d4af37;
     font-size: 15px;
     font-weight: bold;
     margin-bottom: 1px;
-    line-height: 1.25;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.sub-title {
+    text-align: center;
+    color: #d6c38d;
+    font-size: 11px;
+    font-weight: 600;
+    margin-bottom: 1px;
+    line-height: 1.2;
     white-space: nowrap;
 }
 
 .title {
     text-align: center;
     color: #a89f91;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
     font-weight: 600;
-    font-size: 11px;
-    line-height: 1.2;
+    font-size: 10.5px;
+    line-height: 1.15;
+    white-space: nowrap;
 }
 
 .market-btns {
     display: flex;
     gap: 8px;
-    margin-bottom: 4px;
+    margin-bottom: 3px;
 }
 
 .market-btn {
     flex: 1;
-    padding: 6px;
+    padding: 5px 6px;
     border-radius: 8px;
     border: 1px solid #333333;
     background: #141414;
     color: #8f8a82;
-    font-size: 12px;
+    font-size: 11.5px;
     cursor: pointer;
     transition: all 0.15s ease;
 }
@@ -122,20 +133,20 @@ img {
 }
 
 .field {
-    margin-bottom: 3px;
+    margin-bottom: 2px;
 }
 
 .field label {
     display: block;
     font-size: 10px;
     color: #9c9589;
-    margin-bottom: 2px;
-    line-height: 1.2;
+    margin-bottom: 1.5px;
+    line-height: 1.15;
 }
 
 input, select {
     width: 100%;
-    padding: 6px 10px;
+    padding: 5px 10px;
     margin: 0;
     border-radius: 8px;
     background: #151515;
@@ -143,8 +154,8 @@ input, select {
     border: 1px solid #363636;
     text-align: right;
     cursor: pointer;
-    font-size: 15px;
-    line-height: 1.25;
+    font-size: 14.5px;
+    line-height: 1.2;
 }
 
 input:focus, select:focus {
@@ -154,28 +165,28 @@ input:focus, select:focus {
 
 .calc-btn {
     width: 100%;
-    padding: 8px;
-    margin: 4px 0;
+    padding: 7px;
+    margin: 3px 0;
     background: linear-gradient(180deg, #dfb84c 0%, #a88226 100%);
     color: #111111;
     border: 1px solid #ebd07a;
     border-radius: 8px;
     font-weight: bold;
     cursor: pointer;
-    font-size: 14px;
-    line-height: 1.25;
+    font-size: 13.5px;
+    line-height: 1.2;
 }
 
 .results {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 5px;
-    margin-top: 2px;
+    gap: 4px;
+    margin-top: 1px;
 }
 
 .card {
     background: #141414;
-    padding: 6px 8px;
+    padding: 5px 8px;
     border-radius: 9px;
     border: 1px solid #303030;
     text-align: center;
@@ -183,17 +194,17 @@ input:focus, select:focus {
 
 .card span {
     display: block;
-    font-size: 10.5px;
-    margin-bottom: 2px;
+    font-size: 10px;
+    margin-bottom: 1.5px;
     color: #9c9589;
-    line-height: 1.2;
+    line-height: 1.15;
 }
 
 .card h4 {
     margin: 0;
     color: #f3efe6;
-    font-size: 15px;
-    line-height: 1.25;
+    font-size: 14.5px;
+    line-height: 1.2;
     word-break: break-all;
 }
 
@@ -208,16 +219,16 @@ input:focus, select:focus {
 .total-box {
     border: 1px solid #7d6328;
     background: #121212;
-    padding: 6px 8px;
+    padding: 5px 8px;
     border-radius: 10px;
     text-align: center;
-    margin-top: 4px;
+    margin-top: 3px;
 }
 
 .total-title {
     display: block;
-    font-size: 11px;
-    line-height: 1.2;
+    font-size: 10.5px;
+    line-height: 1.15;
     color: #a8a298;
     margin: 0;
 }
@@ -226,8 +237,8 @@ input:focus, select:focus {
     display: block;
     margin: 2px 0;
     color: #ffffff;
-    font-size: 19px;
-    line-height: 1.2;
+    font-size: 18px;
+    line-height: 1.15;
     font-weight: bold;
     word-break: break-word;
 }
@@ -235,27 +246,27 @@ input:focus, select:focus {
 .total-divider {
     height: 1px;
     background: #2b261b;
-    margin: 3px 0;
+    margin: 2px 0;
     border: 0;
 }
 
 .annual-yield {
     display: block;
-    font-size: 11.5px;
-    line-height: 1.2;
+    font-size: 11px;
+    line-height: 1.15;
     margin: 0;
     color: #e5c453;
 }
 
 .annual-yield b {
-    font-size: 14px;
+    font-size: 13.5px;
     color: #fde047;
 }
 
 .bottom-buttons {
     display: flex;
     gap: 5px;
-    margin-top: 4px;
+    margin-top: 3px;
     width: 100%;
 }
 
@@ -263,7 +274,7 @@ input:focus, select:focus {
     flex: 1 1 0;
     width: 25%;
     min-width: 0;
-    height: 34px;
+    height: 32px;
     padding: 2px 1px;
     border: 1px solid #333333;
     border-radius: 8px;
@@ -277,15 +288,15 @@ input:focus, select:focus {
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
     white-space: nowrap;
     overflow: hidden;
 }
 
 .bottom-action-btn svg {
-    width: 13px;
-    height: 13px;
-    flex: 0 0 13px;
+    width: 12px;
+    height: 12px;
+    flex: 0 0 12px;
     display: block;
 }
 
@@ -309,7 +320,36 @@ input:focus, select:focus {
     border: 1px solid #6e5723;
 }
 
-.bottom-action-btn:active {
+.sell-btn {
+    width: 100%;
+    height: 32px;
+    margin-top: 3px;
+    padding: 4px 8px;
+    border-radius: 8px;
+    background: #141414;
+    color: #e5c453;
+    border: 1px solid #7d6328;
+    font-weight: bold;
+    font-size: 12px;
+    line-height: 1.1;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.sell-btn svg {
+    width: 14px;
+    height: 14px;
+    flex: 0 0 14px;
+    display: block;
+}
+
+.bottom-action-btn:active,
+.sell-btn:active {
     filter: brightness(1.15);
 }
 
@@ -319,9 +359,9 @@ input:focus, select:focus {
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-top: 3px;
-    font-size: 10.5px;
-    line-height: 1.2;
+    margin-top: 2px;
+    font-size: 10px;
+    line-height: 1.15;
 }
 
 .page-link {
@@ -349,8 +389,8 @@ input:focus, select:focus {
 .footer {
     text-align: center;
     margin-top: 1px;
-    font-size: 10.5px;
-    line-height: 1.2;
+    font-size: 10px;
+    line-height: 1.15;
     color: #8f8a82;
 }
 </style>
@@ -364,7 +404,8 @@ input:focus, select:focus {
     <img src="logo.png" alt="Logo">
 </div>
 
-<div class="sub-title" id="subTitle">مؤشرات وحاسبة أذون الخزانة المصرية</div>
+<div class="main-title" id="mainTitle">أذون الخزانة المصرية</div>
+<div class="sub-title" id="subTitle">شراء وبيع ومؤشرات أذون الخزانة</div>
 <div class="title" id="groupTitle">جروب عملاء البنوك المصرية</div>
 
 <div class="market-btns">
@@ -446,6 +487,13 @@ input:focus, select:focus {
         <span class="button-label" id="indicatorsBtnText">مؤشرات الأذون</span>
     </a>
 </div>
+
+<a href="sell.html" class="sell-btn" id="sellBtn">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+    </svg>
+    <span id="sellBtnText">بيع الأذون</span>
+</a>
 
 <div class="page-links">
     <a class="page-link" id="privacyLink" href="privacy.html">
@@ -577,7 +625,8 @@ function applyLanguage() {
 
     const labels = {
         langBtn: isAr ? 'English' : 'العربية',
-        subTitle: isAr ? 'مؤشرات وحاسبة أذون الخزانة المصرية' : 'Egyptian T-Bills Indicators & Calculator',
+        mainTitle: isAr ? 'أذون الخزانة المصرية' : 'Egyptian Treasury Bills',
+        subTitle: isAr ? 'شراء وبيع ومؤشرات أذون الخزانة' : 'Purchase, Sale & T-Bills Indicators',
         groupTitle: isAr ? 'جروب عملاء البنوك المصرية' : 'Egyptian Bank Clients Group',
         btn1: isAr ? 'السوق الأولي' : 'Primary Market',
         btn2: isAr ? 'السوق الثانوي' : 'Secondary Market',
@@ -589,6 +638,7 @@ function applyLanguage() {
         savedBtnText: isAr ? 'آخر عمليتين' : 'Last 2 Operations',
         assistantBtnText: isAr ? 'المساعد الذكي' : 'Smart Assistant',
         indicatorsBtnText: isAr ? 'مؤشرات الأذون' : 'T-Bills',
+        sellBtnText: isAr ? 'بيع الأذون' : 'Sell Bills',
         lblPrice: isAr ? 'سعر الشراء' : 'Purchase Price',
         lblReturn: isAr ? 'مبلغ راجع يوم الإصدار' : 'Gross Profit',
         lblTax: isAr ? 'الضريبة (20%)' : 'Tax (20%)',

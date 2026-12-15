@@ -54,38 +54,34 @@ body{
 }
 
 .header{
-    position:relative;
-    min-height:60px;
     display:flex;
     flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:0 4px 6px;
+    padding:0 2px 6px;
     border-bottom:1px solid rgba(201,155,50,.5);
 }
 
-.language{
-    position:absolute;
-    left:0;
-    top:0;
-    width:74px;
-    height:24px;
-    padding:0 5px;
-    border:1px solid #80621f;
-    border-radius:8px;
-    background:#090909;
-    color:#e9c55d;
+.top-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:2px;
+}
+
+.lang-btn{
+    background:#141414;
+    color:#d4af37;
+    border:1px solid #6e5723;
+    padding:4px 10px;
+    border-radius:7px;
+    font-weight:600;
+    cursor:pointer;
+    font-size:11px;
     font-family:inherit;
-    font-size:10px;
-    outline:none;
 }
 
 .brand-logo{
-    position:absolute;
-    right:0;
-    top:0;
-    width:28px;
-    height:28px;
+    width:34px;
+    height:34px;
     object-fit:contain;
     display:block;
 }
@@ -96,25 +92,24 @@ body{
     flex-direction:column;
     justify-content:center;
     align-items:center;
-    margin-top:16px;
-    gap:1px;
+    gap:2px;
 }
 
 .title{
     margin:0;
     color:#f5d36b;
     font-size:17px;
-    font-weight:600;
+    font-weight:700;
     line-height:1.15;
     white-space:nowrap;
 }
 
 .group-subtitle{
     margin:0;
-    color:#b8aa8a;
-    font-size:10px;
-    font-weight:500;
-    line-height:1.15;
+    color:#d6c38d;
+    font-size:12px;
+    font-weight:600;
+    line-height:1.2;
     white-space:nowrap;
 }
 
@@ -381,8 +376,9 @@ body{
 
 @media(max-height:700px){
     .app{ padding:8px 9px 7px; }
-    .header{ min-height:54px; padding-bottom:4px; }
-    .title-space{ margin-top:14px; }
+    .header{ padding-bottom:4px; }
+    .brand-logo{ width:30px; height:30px; }
+    .group-subtitle{ font-size:11px; }
     .s-field input,.s-field select{ height:28px; }
     .mini-box{ min-height:35px; }
     .calc-seller-btn,.calculate{ height:31px; }
@@ -391,21 +387,17 @@ body{
 }
 
 html[lang="en"] .title{ font-size:16px; }
-html[lang="fr"] .title, html[lang="it"] .title, html[lang="de"] .title{ font-size:14px; }
+html[lang="en"] .group-subtitle{ font-size:11px; }
 </style>
 </head>
 
 <body>
 <div class="app">
     <header class="header">
-        <select id="sellLanguage" class="language" aria-label="Language">
-            <option value="ar">العربية</option>
-            <option value="en">English</option>
-            <option value="fr">Français</option>
-            <option value="it">Italiano</option>
-            <option value="de">Deutsch</option>
-        </select>
-        <img src="logo.png" alt="Logo" class="brand-logo">
+        <div class="top-row">
+            <button type="button" class="lang-btn" id="langBtn" onclick="toggleLang()">English</button>
+            <img src="logo.png" alt="Logo" class="brand-logo">
+        </div>
         <div class="title-space">
             <h1 class="title" id="sellTitle">بيع الأذون</h1>
             <p class="group-subtitle" id="sellGroupName">جروب عملاء البنوك المصرية</p>
@@ -458,8 +450,8 @@ html[lang="fr"] .title, html[lang="it"] .title, html[lang="de"] .title{ font-siz
     </section>
 
     <section class="dual-calc">
-        <button class="calc-seller-btn" id="calcSellerBtn" onclick="calculateSellerOnly()">بيانات البائع</button>
-        <button class="calculate" id="calcSellBtn" onclick="calculateSell()">حساب عملية البيع</button>
+        <button type="button" class="calc-seller-btn" id="calcSellerBtn" onclick="calculateSellerOnly()">بيانات البائع</button>
+        <button type="button" class="calculate" id="calcSellBtn" onclick="calculateSell()">حساب عملية البيع</button>
     </section>
 
     <section class="sell-summary">
@@ -474,8 +466,8 @@ html[lang="fr"] .title, html[lang="it"] .title, html[lang="de"] .title{ font-siz
     </section>
 
     <section class="sell-actions">
-        <button class="action-btn new-entry-btn" id="sellResetBtn" onclick="resetSell()">إدخال جديد</button>
-        <button class="action-btn home-btn" id="returnHomeBtn" onclick="returnHome()">العودة للحاسبة</button>
+        <button type="button" class="action-btn new-entry-btn" id="sellResetBtn" onclick="resetSell()">إدخال جديد</button>
+        <button type="button" class="action-btn home-btn" id="returnHomeBtn" onclick="returnHome()">العودة للحاسبة</button>
     </section>
 
     <footer class="footer">
@@ -489,16 +481,14 @@ html[lang="fr"] .title, html[lang="it"] .title, html[lang="de"] .title{ font-siz
 
 <script>
 const SELL_STORAGE_KEY = "sellTreasuryOperation";
+const LANG_STORAGE_KEY = "treasuryLanguage";
 
 const sellTexts = {
-    ar:{title:"بيع الأذون",group:"جروب عملاء البنوك المصرية",seller:"البائع",buyer:"المشتري",nominal:"القيمة الاسمية للعملية (مثال: 100,000)",buyRate:"عائد الشراء (%)",sellRate:"عائد البيع في السوق (%)",otherDays:"مدد أخرى",customDays:"اكتب المدة بالأيام (مثال: 357)",buyPrice:"قيمة الشراء",saleAmount:"مبلغ البيع",calcSeller:"بيانات البائع",calc:"حساب عملية البيع",buyTaxLine:"ضريبة الشراء",buyerTaxLine:"ضريبة المشتري",diffLine:"فرق الضريبة",noBuyData:"بدون بيانات شراء",netDue:"المبلغ المستحق للبائع",sellerProfit:"صافي الربح مقارنة بالشراء:",reset:"إدخال جديد",home:"العودة للحاسبة",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",dev:"أ/ طارق متولي",daySuffix:" يوم"},
-    en:{title:"Sell T-Bills",group:"Egyptian Bank Clients Group",seller:"Seller",buyer:"Buyer",nominal:"Deal Nominal Value (e.g. 100,000)",buyRate:"Purchase Yield (%)",sellRate:"Market Sale Yield (%)",otherDays:"Other Terms",customDays:"Enter days (e.g. 357)",buyPrice:"Purchase Value",saleAmount:"Sale Amount",calcSeller:"Seller Data",calc:"Calculate Sale",buyTaxLine:"Buy Tax",buyerTaxLine:"Buyer Tax",diffLine:"Tax Diff",noBuyData:"No buy data",netDue:"Net Amount Due to Seller",sellerProfit:"Net Profit vs Purchase:",reset:"New Entry",home:"Return to Calculator",privacy:"Privacy Policy",guide:"T-Bills Guide",dev:"Tarek Metwally",daySuffix:" days"},
-    fr:{title:"Vendre Bons",group:"Egyptian Bank Clients Group",seller:"Vendeur",buyer:"Acheteur",nominal:"Valeur nominale opération (ex: 100,000)",buyRate:"Taux d'achat (%)",sellRate:"Taux marché vente (%)",otherDays:"Autres durées",customDays:"Durée en jours (ex: 357)",buyPrice:"Valeur d'achat",saleAmount:"Montant de vente",calcSeller:"Données vendeur",calc:"Calculer la vente",buyTaxLine:"Impôt achat",buyerTaxLine:"Impôt acheteur",diffLine:"Écart impôt",noBuyData:"Sans données achat",netDue:"Montant net dû au vendeur",sellerProfit:"Profit net vs achat:",reset:"Nouvelle saisie",home:"Retour calculateur",privacy:"Confidentialité",guide:"Guide Bons",dev:"Tarek Metwally",daySuffix:" jours"},
-    it:{title:"Vendi Buoni",group:"Egyptian Bank Clients Group",seller:"Venditore",buyer:"Acquirente",nominal:"Nominale operazione (es: 100,000)",buyRate:"Rendimento acquisto (%)",sellRate:"Rendimento mercato (%)",otherDays:"Altre durate",customDays:"Giorni (es: 357)",buyPrice:"Valore acquisto",saleAmount:"Importo vendita",calcSeller:"Dati venditore",calc:"Calcola vendita",buyTaxLine:"Imposta acquisto",buyerTaxLine:"Imposta acquirente",diffLine:"Diff. imposta",noBuyData:"Senza dati acquisto",netDue:"Importo netto al venditore",sellerProfit:"Profitto netto vs acquisto:",reset:"Nuovo inserimento",home:"Torna al calcolatore",privacy:"Privacy",guide:"Guida Buoni",dev:"Tarek Metwally",daySuffix:" giorni"},
-    de:{title:"Schatzwechsel verkaufen",group:"Egyptian Bank Clients Group",seller:"Verkäufer",buyer:"Käufer",nominal:"Nominalwert Vorgang (z.B. 100,000)",buyRate:"Kaufrendite (%)",sellRate:"Markt-Verkaufsrendite (%)",otherDays:"Andere Laufzeiten",customDays:"Tage eingeben (z.B. 357)",buyPrice:"Kaufwert",saleAmount:"Verkaufsbetrag",calcSeller:"Verkäuferdaten",calc:"Verkauf berechnen",buyTaxLine:"Kaufsteuer",buyerTaxLine:"Käufersteuer",diffLine:"Steuerdiff.",noBuyData:"Keine Kaufdaten",netDue:"Nettobetrag für Verkäufer",sellerProfit:"Nettogewinn vs. Kauf:",reset:"Neue Eingabe",home:"Zurück zum Rechner",privacy:"Datenschutz",guide:"Leitfaden",dev:"Tarek Metwally",daySuffix:" Tage"}
+    ar:{langBtn:"English",title:"بيع الأذون",group:"جروب عملاء البنوك المصرية",seller:"البائع",buyer:"المشتري",nominal:"القيمة الاسمية للعملية (مثال: 100,000)",buyRate:"عائد الشراء (%)",sellRate:"عائد البيع في السوق (%)",otherDays:"مدد أخرى",customDays:"اكتب المدة بالأيام (مثال: 357)",buyPrice:"قيمة الشراء",saleAmount:"مبلغ البيع",calcSeller:"بيانات البائع",calc:"حساب عملية البيع",buyTaxLine:"ضريبة الشراء",buyerTaxLine:"ضريبة المشتري",diffLine:"فرق الضريبة",noBuyData:"بدون بيانات شراء",netDue:"المبلغ المستحق للبائع",sellerProfit:"صافي الربح مقارنة بالشراء:",reset:"إدخال جديد",home:"العودة للحاسبة",privacy:"سياسة الخصوصية",guide:"دليل أذون الخزانة",dev:"أ/ طارق متولي",daySuffix:" يوم"},
+    en:{langBtn:"العربية",title:"Sell T-Bills",group:"Egyptian Bank Clients Group",seller:"Seller",buyer:"Buyer",nominal:"Deal Nominal Value (e.g. 100,000)",buyRate:"Purchase Yield (%)",sellRate:"Market Sale Yield (%)",otherDays:"Other Terms",customDays:"Enter days (e.g. 357)",buyPrice:"Purchase Value",saleAmount:"Sale Amount",calcSeller:"Seller Data",calc:"Calculate Sale",buyTaxLine:"Buy Tax",buyerTaxLine:"Buyer Tax",diffLine:"Tax Diff",noBuyData:"No buy data",netDue:"Net Amount Due to Seller",sellerProfit:"Net Profit vs Purchase:",reset:"New Entry",home:"Return to Calculator",privacy:"Privacy Policy",guide:"T-Bills Guide",dev:"Tarek Metwally",daySuffix:" days"}
 };
 
-let lang = localStorage.getItem("calculatorLanguage") || "ar";
+let isAr = (localStorage.getItem(LANG_STORAGE_KEY) || localStorage.getItem("calculatorLanguage") || "ar") !== "en";
 const dealNominalEl = document.getElementById("dealNominal");
 const sellerRateEl = document.getElementById("sellerRate");
 const sellerDaysEl = document.getElementById("sellerDays");
@@ -506,6 +496,10 @@ const customDaysWrapEl = document.getElementById("customDaysWrap");
 const customSellerDaysEl = document.getElementById("customSellerDays");
 const buyerRateEl = document.getElementById("buyerRate");
 const remainingDaysEl = document.getElementById("remainingDays");
+
+function getLangCode(){
+    return isAr ? "ar" : "en";
+}
 
 function normalizeNum(val){
     if(!val) return 0;
@@ -575,10 +569,11 @@ function getSellerDaysValue(){
 }
 
 function populateDays(){
+    const code = getLangCode();
     const saved = readSellState();
     const prevSeller = sellerDaysEl.value || saved.sellerDaysMode || "364";
     const prevRem = Number(remainingDaysEl.value) || Number(saved.remainingDays) || 120;
-    const suffix = sellTexts[lang].daySuffix;
+    const suffix = sellTexts[code].daySuffix;
 
     sellerDaysEl.innerHTML = "";
     [91,182,273,364].forEach(d=>{
@@ -589,7 +584,7 @@ function populateDays(){
     });
     const otherOpt = document.createElement("option");
     otherOpt.value = "other";
-    otherOpt.textContent = sellTexts[lang].otherDays;
+    otherOpt.textContent = sellTexts[code].otherDays;
     sellerDaysEl.appendChild(otherOpt);
 
     sellerDaysEl.value = ["91","182","273","364","other"].includes(prevSeller) ? prevSeller : "364";
@@ -617,15 +612,15 @@ function getSellerData(showAlerts){
     const dTotal = getSellerDaysValue();
 
     if(P <= 0){
-        if(showAlerts) alert(lang === "ar" ? "أدخل القيمة الاسمية للعملية." : "Enter deal nominal value.");
+        if(showAlerts) alert(isAr ? "أدخل القيمة الاسمية للعملية." : "Enter deal nominal value.");
         return null;
     }
     if(rBuy <= 0){
-        if(showAlerts) alert(lang === "ar" ? "أدخل عائد الشراء." : "Enter purchase yield.");
+        if(showAlerts) alert(isAr ? "أدخل عائد الشراء." : "Enter purchase yield.");
         return null;
     }
     if(dTotal <= 0){
-        if(showAlerts) alert(lang === "ar" ? "اختر أو اكتب مدة الأذن للبائع." : "Select or enter seller days.");
+        if(showAlerts) alert(isAr ? "اختر أو اكتب مدة الأذن للبائع." : "Select or enter seller days.");
         return null;
     }
 
@@ -635,10 +630,11 @@ function getSellerData(showAlerts){
 }
 
 function calculateSellerOnly(){
+    const code = getLangCode();
     const seller = getSellerData(true);
     if(!seller) return null;
     document.getElementById("buyPriceVal").textContent = fmt(seller.buyPrice);
-    document.getElementById("buyTaxLine").textContent = `${sellTexts[lang].buyTaxLine}: ${fmt(seller.buyTax)}`;
+    document.getElementById("buyTaxLine").textContent = `${sellTexts[code].buyTaxLine}: ${fmt(seller.buyTax)}`;
     writeSellState({
         nominalRaw: dealNominalEl.value,
         sellerRateRaw: sellerRateEl.value,
@@ -652,19 +648,20 @@ function calculateSellerOnly(){
 }
 
 function calculateSell(){
+    const code = getLangCode();
     const P = normalizeNum(dealNominalEl.value);
     const rSell = normalizeNum(buyerRateEl.value) / 100;
     const dRem = parseInt(remainingDaysEl.value, 10) || 0;
 
-    if(P <= 0){ alert(lang === "ar" ? "أدخل القيمة الاسمية للعملية." : "Enter deal nominal value."); return; }
-    if(rSell <= 0){ alert(lang === "ar" ? "أدخل عائد البيع في السوق." : "Enter market sale yield."); return; }
-    if(dRem <= 0){ alert(lang === "ar" ? "اختر المدة المتبقية." : "Select remaining days."); return; }
+    if(P <= 0){ alert(isAr ? "أدخل القيمة الاسمية للعملية." : "Enter deal nominal value."); return; }
+    if(rSell <= 0){ alert(isAr ? "أدخل عائد البيع في السوق." : "Enter market sale yield."); return; }
+    if(dRem <= 0){ alert(isAr ? "اختر المدة المتبقية." : "Select remaining days."); return; }
 
     const saleAmount = P * pvFactor(rSell, dRem);
     const buyerTax = (P - saleAmount) * 0.20;
     document.getElementById("saleAmountVal").textContent = fmt(saleAmount);
 
-    const t = sellTexts[lang];
+    const t = sellTexts[code];
     document.getElementById("buyerTaxLine").textContent = `${t.buyerTaxLine}: ${fmt(buyerTax)}`;
 
     const seller = getSellerData(false);
@@ -719,6 +716,7 @@ function calculateSell(){
 }
 
 function resetSell(){
+    const code = getLangCode();
     dealNominalEl.value = "";
     sellerRateEl.value = "";
     buyerRateEl.value = "";
@@ -730,7 +728,7 @@ function resetSell(){
     document.getElementById("saleAmountVal").textContent = "0";
     document.getElementById("netDueVal").textContent = "0";
     document.getElementById("sellerProfitVal").textContent = "0";
-    const t = sellTexts[lang];
+    const t = sellTexts[code];
     document.getElementById("buyTaxLine").textContent = `${t.buyTaxLine}: 0`;
     document.getElementById("buyerTaxLine").textContent = `${t.buyerTaxLine}: 0`;
     document.getElementById("taxDiffLine").textContent = `${t.diffLine}: 0`;
@@ -743,6 +741,7 @@ function returnHome(){
 }
 
 function restoreSellState(){
+    const code = getLangCode();
     const saved = readSellState();
     if(!saved || Object.keys(saved).length === 0) return;
 
@@ -756,7 +755,7 @@ function restoreSellState(){
     if(saved.customSellerDays) customSellerDaysEl.value = saved.customSellerDays;
     if(saved.remainingDays) remainingDaysEl.value = saved.remainingDays;
 
-    const t = sellTexts[lang];
+    const t = sellTexts[code];
     if(saved.hasSellerCalc){
         document.getElementById("buyPriceVal").textContent = fmt(saved.buyPrice || 0);
         document.getElementById("buyTaxLine").textContent = `${t.buyTaxLine}: ${fmt(saved.buyTax || 0)}`;
@@ -777,9 +776,11 @@ function restoreSellState(){
 }
 
 function applySellLang(){
-    const t = sellTexts[lang];
-    document.documentElement.lang = lang;
-    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    const code = getLangCode();
+    const t = sellTexts[code];
+    document.documentElement.lang = code;
+    document.documentElement.dir = isAr ? "rtl" : "ltr";
+    document.getElementById("langBtn").textContent = t.langBtn;
     document.getElementById("sellTitle").textContent = t.title;
     document.getElementById("sellGroupName").textContent = t.group;
     document.getElementById("sellerColTitle").textContent = t.seller;
@@ -803,13 +804,14 @@ function applySellLang(){
     restoreSellState();
 }
 
-const langSel = document.getElementById("sellLanguage");
-langSel.value = lang;
-langSel.addEventListener("change", function(){
-    lang = this.value;
-    localStorage.setItem("calculatorLanguage", lang);
+function toggleLang(){
+    isAr = !isAr;
+    try{
+        localStorage.setItem(LANG_STORAGE_KEY, isAr ? "ar" : "en");
+        localStorage.setItem("calculatorLanguage", isAr ? "ar" : "en");
+    }catch(e){}
     applySellLang();
-});
+}
 
 applySellLang();
 </script>

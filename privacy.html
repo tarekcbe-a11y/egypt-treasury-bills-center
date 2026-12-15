@@ -75,21 +75,21 @@
             display: block;
         }
 
-        .sub-title {
-            text-align: center;
-            font-size: 11px;
-            color: #a89f91;
-            margin-bottom: 1px;
-            flex-shrink: 0;
-            line-height: 1.25;
-        }
-
         .title {
             text-align: center;
             color: #d4af37;
             font-size: 15px;
             font-weight: bold;
             margin-bottom: 2px;
+            flex-shrink: 0;
+            line-height: 1.25;
+        }
+
+        .sub-title {
+            text-align: center;
+            font-size: 11px;
+            color: #a89f91;
+            margin-bottom: 1px;
             flex-shrink: 0;
             line-height: 1.25;
         }
@@ -177,8 +177,8 @@
         <img src="logo.png" class="logo" alt="Logo">
     </div>
 
-    <div class="sub-title" id="subTitle"></div>
     <div class="title" id="pageTitle"></div>
+    <div class="sub-title" id="subTitle"></div>
     <div class="group-name" id="groupName"></div>
     <div class="content-scroll" id="policySections"></div>
 
@@ -194,9 +194,9 @@ let isAr = true;
 
 const UI_TEXT = {
     langBtn: ['English', 'العربية'],
-    subTitle: ['جروب عملاء البنوك المصرية', 'Egyptian Bank Clients Group'],
     pageTitle: ['سياسة الخصوصية', 'Privacy Policy'],
-    groupName: ['مؤشرات وحاسبة أذون الخزانة المصرية', 'Egyptian Treasury Bills Indicators & Calculator'],
+    subTitle: ['مؤشرات وحاسبة أذون الخزانة', 'Treasury Bills Indicators & Calculator'],
+    groupName: ['جروب عملاء البنوك المصرية', 'Egyptian Bank Clients Group'],
     backBtn: ['العودة إلى الحاسبة الرئيسية', 'Back to Main Calculator'],
     footerCredit: ['أ/ طارق متولي', 'By Tarek Metwally']
 };
